@@ -50,6 +50,12 @@
       ]
     },
     {
+      section: "081. ʿAt-Takwīr",
+      items: [
+        { href: "mth-surah-at-takwir.html", page: "takwir", color: "var(--c-2)", title: "\"When the Sun Is Folded Up\"", sub: "Sūrah ʿAt-Takwīr, Āyāt 1–29 · Ustadh Muhammad Tim Humble" }
+      ]
+    },
+    {
       section: "114. An-Nās",
       items: [
         { href: "surah-an-naas.html", page: "annaas", color: "var(--c-5)", title: "Say, I Seek Refuge", sub: "Sūrah An-Nās · Nouman Ali Khan" }
@@ -139,6 +145,26 @@
         '</div>';
     });
     listEl.innerHTML = groupsHTML;
+
+    // Make section labels visually distinct from the item rows beneath them
+    // (tinted pill + accent-colored left bar), without touching any page's
+    // own CSS — this is injected once, from here.
+    if (!document.getElementById("navMenuLabelStyle")) {
+      var labelStyle = document.createElement("style");
+      labelStyle.id = "navMenuLabelStyle";
+      labelStyle.textContent =
+        "#navMenuList .burger-menu-label{" +
+          "background:var(--accent-tint, var(--c-1-tint, #f1e9fe));" +
+          "color:var(--accent, var(--c-1, #7c3aed));" +
+          "font-weight:700;" +
+          "border-left:3px solid var(--accent, var(--c-1, #7c3aed));" +
+          "border-radius:6px;" +
+          "margin:2px 2px 8px;" +
+          "padding:7px 10px 7px 8px;" +
+        "}" +
+        "#navMenuList .burger-menu-group + .burger-menu-group{margin-top:12px;}";
+      document.head.appendChild(labelStyle);
+    }
 
     // Wire up link clicks (current page link is inert)
     function wireLinks() {
