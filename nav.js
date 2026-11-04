@@ -52,7 +52,8 @@
     {
       section: "081. ʿAt-Takwīr",
       items: [
-        { href: "mth-surah-at-takwir.html", page: "takwir", color: "var(--c-2)", title: "\"When the Sun Is Folded Up\"", sub: "Sūrah ʿAt-Takwīr, Āyāt 1–29 · Ustadh Muhammad Tim Humble" }
+        { href: "mth-surah-at-takwir.html", page: "takwir",    color: "var(--c-2)", title: "\"When the Sun Is Folded Up\"",  sub: "Sūrah ʿAt-Takwīr, Āyāt 1–29 · Ustadh Muhammad Tim Humble" },
+        { href: "nak-surah-at-takwir.html", page: "takwirnak", color: "var(--c-5)", title: "\"When the Sun Is Wrapped Up\"", sub: "Sūrah ʿAt-Takwīr · Nouman Ali Khan" }
       ]
     },
     {

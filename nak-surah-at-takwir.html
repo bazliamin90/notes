@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>“When the Sun Is Wrapped Up” — Surah At-Takwir | Study Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --paper:#fbfbfd;
+    --ink:#14151a;
+    --ink-soft:#5a5d6b;
+    --line:#e7e7ee;
+    --line-soft:#f0f0f5;
+
+    --c-1:#7c3aed;  --c-1-tint:#f4edff;   /* violet */
+    --c-2:#0284c7;  --c-2-tint:#e8f6ff;   /* ocean */
+    --c-3:#ea580c;  --c-3-tint:#fff1e8;   /* coral */
+    --c-4:#db2777;  --c-4-tint:#ffe9f4;   /* magenta */
+    --c-5:#059669;  --c-5-tint:#e6faf2;   /* emerald */
+    --c-6:#0f766e;  --c-6-tint:#e6f8f6;   /* teal */
+
+    --accent: var(--c-1);
+    --accent-tint: var(--c-1-tint);
+
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(20,21,26,.04), 0 12px 32px -16px rgba(20,21,26,.14);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background: var(--accent); color:#fff; }
+
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; margin:0; letter-spacing:-.01em; }
+  code, .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; }
+  p{ margin:0; }
+  .arabic{ font-family:'Amiri', serif; direction:rtl; }
+
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background: linear-gradient(90deg, var(--c-1), var(--c-2), var(--c-3), var(--c-4), var(--c-5), var(--c-6));
+    z-index:100; transition: width .1s linear;
+  }
+
+  .ref-bar{
+    background:var(--ink); color:#fff;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    padding:9px 8vw; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .ref-bar .ref-label{ color:rgba(255,255,255,.55); text-transform:uppercase; letter-spacing:.08em; font-size:10.5px; }
+  .ref-bar .ref-txt{ opacity:.85; }
+
+  header.hero{
+    padding: 6px 8vw;
+    min-height:46px;
+    display:flex; align-items:center; gap:10px;
+    position:sticky; top:0; z-index:80;
+    border-bottom:1px solid var(--line);
+    background-color:#fff;
+    background-image:
+      radial-gradient(700px 340px at 8% -10%, var(--c-1-tint), transparent 60%),
+      radial-gradient(600px 300px at 95% 0%, var(--c-3-tint), transparent 55%);
+  }
+
+  /* ---------- burger navigation ---------- */
+  .burger-wrap{ position:relative; display:flex; align-items:center; }
+  .burger-btn{
+    width:34px; height:34px; border-radius:10px; border:1.3px solid var(--line);
+    background:var(--paper); color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .burger-btn:hover{ border-color: var(--c-1); }
+  .burger-btn.open{ background: var(--c-1); border-color: var(--c-1); color:#fff; }
+  .burger-btn svg{ transition: opacity .15s ease; }
+  .burger-menu{
+    position:absolute; top:calc(100% + 10px); left:0; width:320px;
+    background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+    padding:8px; opacity:0; transform: translateY(-6px); pointer-events:none;
+    transition: opacity .2s ease, transform .2s ease; z-index:120;
+    display:flex; flex-direction:column;
+  }
+  .burger-menu.open{ opacity:1; transform: translateY(0); pointer-events:auto; }
+  .burger-menu-home{
+    display:flex; align-items:center; gap:10px; padding:10px 10px; margin:2px 2px 8px;
+    border-radius:10px; border-bottom:1px solid var(--line-soft);
+    text-decoration:none; color:var(--ink); font-size:13.5px; font-weight:500;
+    transition: background .15s ease;
+  }
+  .burger-menu-home svg{ flex:none; color:var(--ink-soft); }
+  .burger-menu-home:hover{ background: var(--paper); }
+  .burger-menu-home.is-current{ background: var(--accent-tint); cursor:default; }
+  .burger-menu-home.is-current .bm-title{ color: var(--accent); font-weight:700; }
+  .burger-menu-search{
+    display:flex; align-items:center; gap:8px;
+    border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; margin:2px 2px 8px;
+    background:var(--paper); flex:none;
+  }
+  .burger-menu-search svg{ flex:none; opacity:.5; color:var(--ink-soft); }
+  .burger-menu-search input{
+    border:none; outline:none; background:transparent; font-family:'IBM Plex Sans',sans-serif;
+    font-size:13px; width:100%; color:var(--ink);
+  }
+  .burger-menu-list{ max-height:340px; overflow-y:auto; overscroll-behavior:contain; }
+  .burger-menu-list::-webkit-scrollbar{ width:6px; }
+  .burger-menu-list::-webkit-scrollbar-thumb{ background:var(--line); border-radius:10px; }
+  .burger-menu-group + .burger-menu-group{ margin-top:4px; }
+  .burger-menu-label{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-soft); padding:8px 10px 4px;
+  }
+  .burger-menu-empty{
+    display:none; padding:18px 10px; text-align:center; font-size:12.5px; color:var(--ink-soft);
+  }
+  .burger-menu-item{
+    display:flex; align-items:center; gap:10px; padding:10px 10px; border-radius:10px;
+    text-decoration:none; color:var(--ink); font-size:13.5px; font-weight:500;
+    transition: background .15s ease;
+  }
+  .burger-menu-item span.bm-title{ display:block; }
+  .burger-menu-item span.bm-sub{ display:block; font-size:11.5px; color:var(--ink-soft); font-weight:400; margin-top:1px; }
+  .burger-menu-item:hover{ background: var(--paper); }
+  .burger-menu-item.is-current{ background: var(--accent-tint); cursor:default; }
+  .burger-menu-item.is-current span.bm-title{ color: var(--accent); font-weight:700; }
+  .burger-menu-dot{ width:9px; height:9px; border-radius:3px; flex:none; margin-top:3px; }
+
+  .page-title{ padding: 30px 8vw 6px; }
+  .page-title .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:10px; display:block;
+  }
+  .page-title h1{
+    font-size: clamp(26px, 5vw, 46px);
+    line-height:1.12;
+    font-weight:700;
+  }
+  .page-title h1 .accent-word{
+    background: linear-gradient(100deg, var(--c-1), var(--c-4) 55%, var(--c-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .page-title .sub{
+    margin-top:14px; max-width:66ch; color:var(--ink-soft); font-size:15px; line-height:1.6;
+  }
+  .page-title .tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .page-title .tag{
+    font-size:12.5px; padding:6px 12px; border-radius:100px; border:1.3px solid var(--line);
+    color:var(--ink-soft); font-weight:500; background:var(--paper);
+  }
+
+  .layout{
+    max-width:1400px; margin:0 auto;
+  }
+  .toc-wrap{
+    border-bottom:1px solid var(--line);
+    padding: 0 8vw;
+  }
+  .toc-toggle{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:none; border:none; cursor:pointer; padding:16px 0;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14.5px; color:var(--ink);
+  }
+  .toc-toggle:hover{ color:var(--c-1); }
+  .toc-toggle-left{ display:flex; align-items:center; gap:10px; }
+  .toc-toggle-left svg{ color:var(--ink-soft); flex:none; }
+  .toc-count{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); font-weight:500;
+    background:var(--paper); border:1px solid var(--line); padding:2px 8px; border-radius:100px;
+  }
+  .toc-chevron{ transition: transform .3s ease; color:var(--ink-soft); flex:none; }
+  .toc-toggle[aria-expanded="true"] .toc-chevron{ transform: rotate(180deg); }
+  .toc-panel-outer{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .toc-panel-outer.open{ grid-template-rows: 1fr; }
+  .toc-panel-inner{ overflow:hidden; min-height:0; }
+
+  nav.sidebar{ display:block; padding: 4px 0 22px; }
+
+  .search-box{
+    display:flex; align-items:center; gap:8px;
+    border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:18px;
+    background:var(--paper);
+  }
+  .search-box input{
+    border:none; outline:none; background:transparent; font-family:'IBM Plex Sans',sans-serif;
+    font-size:13.5px; width:100%; color:var(--ink);
+  }
+  .search-box svg{ flex:none; opacity:.5; }
+
+  .nav-actions{ display:flex; gap:8px; margin-bottom:18px; }
+  .nav-actions button{
+    flex:1; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.04em;
+    border:1.3px solid var(--line); background:#fff; color:var(--ink-soft);
+    padding:7px 8px; border-radius:9px; cursor:pointer; transition:.15s ease;
+  }
+  .nav-actions button:hover{ border-color:var(--ink); color:var(--ink); }
+
+  .nav-group-label{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-soft); margin: 18px 0 6px 2px;
+  }
+  .nav-group-label:first-of-type{ margin-top:0; }
+
+  nav.sidebar ul{ list-style:none; margin:0; padding:0; border-left:2px solid var(--line-soft); }
+  nav.sidebar li a{
+    display:flex; align-items:center; gap:9px;
+    text-decoration:none; font-size:13.5px; color:var(--ink-soft);
+    padding:7px 0 7px 14px; border-left:2px solid transparent; margin-left:-2px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  nav.sidebar li a .sw{ width:8px; height:8px; border-radius:3px; flex:none; background:var(--g-color); }
+  nav.sidebar li a:hover{ color:var(--ink); }
+  nav.sidebar li a.active{ color:var(--g-color); border-left-color: var(--g-color); font-weight:600; }
+  nav.sidebar li a[data-hidden="1"]{ display:none; }
+
+  main{ min-width:0; padding: 0 8vw 140px; }
+
+  section.class-section{ padding-top:56px; scroll-margin-top: 24px; }
+  section.class-section:first-child{ padding-top:44px; }
+
+  .class-head{
+    display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+    padding-bottom:14px; margin-bottom:22px; border-bottom:3px solid var(--g-color);
+    position:relative;
+  }
+  .class-head .idx{
+    font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:700; color:#fff;
+    background:var(--g-color); padding:5px 10px; border-radius:8px;
+  }
+  .class-head h2{ font-size: clamp(20px,2.4vw,28px); color:var(--ink); }
+  .collapse-toggle{
+    margin-left:auto; width:34px; height:34px; border-radius:9px; border:1.5px solid var(--line);
+    background:#fff; color:var(--g-color); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition: transform .3s ease, background .15s ease, border-color .15s ease;
+  }
+  .collapse-toggle:hover{ background: var(--g-tint); border-color: var(--g-color); }
+  .collapse-toggle svg{ transition: transform .3s ease; }
+  .collapse-toggle[aria-expanded="false"] svg{ transform: rotate(-90deg); }
+
+  .class-body-outer{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .38s ease; }
+  .class-body-outer.collapsed{ grid-template-rows: 0fr; }
+  .class-body-outer:not(.collapsed){ grid-template-rows: 1fr; }
+  .class-body-inner{ overflow:hidden; min-height:0; opacity:0; transition: opacity .25s ease .1s; }
+  .class-body-outer.collapsed .class-body-inner{ opacity:0; transition: opacity .18s ease; }
+  .class-body-outer:not(.collapsed) .class-body-inner{ opacity:1; }
+
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius: var(--radius);
+    padding: 28px 30px; margin-bottom: 22px; position:relative; overflow:hidden;
+    border-left: 5px solid var(--g-color);
+  }
+  .card .card-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .card h3{ font-size:19px; font-weight:600; color:var(--ink); }
+  .card h3 .alt{ font-weight:400; color:var(--ink-soft); font-size:14px; display:block; margin-top:3px;}
+  .code-badge{
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:12px; color:#fff;
+    background: var(--g-color); padding:6px 12px; border-radius:8px; white-space:nowrap;
+  }
+
+  ul.points{ list-style:none; margin:0; padding:0; }
+  ul.points > li{
+    position:relative; padding: 10px 0 10px 34px; font-size:14.8px; line-height:1.65; color:#2b2d36;
+    border-top:1px solid var(--line-soft);
+  }
+  ul.points > li:first-child{ border-top:none; }
+  ul.points > li::before{
+    content:"—";
+    position:absolute; left:0; top:10px; width:22px; height:22px; border-radius:7px;
+    background: var(--g-tint); color:var(--g-color); font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  ul.points > li b, ul.points > li strong{ color:var(--g-color); }
+  ul.points ul{ list-style:none; margin:8px 0 0; padding:0; }
+  ul.points ul li{
+    position:relative; padding:6px 0 6px 22px; font-size:14px; color:var(--ink-soft); border-top:none;
+  }
+  ul.points ul li::before{
+    content:"·"; position:absolute; left:0; top:4px; width:14px; height:14px; border-radius:0;
+    background:none; color:var(--g-color); font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+
+  .ayah-block{
+    margin: 6px 0 18px; padding:20px 22px; border-radius:14px; background:var(--paper);
+    border:1px solid var(--line);
+  }
+  .ayah-block .ayah-ref{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--g-color); font-weight:700; margin-bottom:10px; display:block;
+  }
+  .ayah-block .ayah-ar{
+    font-size:24px; line-height:2; color:var(--ink); text-align:right; margin-bottom:12px;
+  }
+  .ayah-block .ayah-en{
+    font-size:14.5px; line-height:1.6; color:var(--ink-soft); font-style:italic;
+  }
+
+  .quote{
+    margin-top:16px; padding:16px 18px; border-radius:12px; background:var(--g-tint);
+    font-family:'Space Grotesk', sans-serif; font-size:16px; line-height:1.55; color:#20222a;
+    border-left:3px solid var(--g-color);
+  }
+  .quote footer{
+    margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.04em;
+    text-transform:uppercase; color:var(--ink-soft); font-style:normal;
+  }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .pill-row .pill{
+    font-size:12.5px; padding:6px 12px; border-radius:100px; background:#fff; border:1.3px solid var(--g-color);
+    color:var(--g-color); font-weight:600;
+  }
+
+  .lesson-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:6px; }
+  @media (max-width:640px){ .lesson-grid{ grid-template-columns:1fr; } }
+  .lesson-card{
+    border-radius:var(--radius); padding:22px 22px; border:1.3px solid var(--line);
+  }
+  .lesson-card .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .lesson-card h4{ margin-top:8px; font-size:17px; }
+  .lesson-card p{ margin-top:10px; font-size:14px; line-height:1.6; color:#2b2d36; }
+
+  .num-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px; }
+  @media (max-width:760px){ .num-grid{ grid-template-columns:1fr; } }
+  .num-card{
+    border-radius:14px; padding:18px 20px; border:1.3px solid var(--line); background:var(--paper);
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .num-card .num-badge{
+    flex:none; width:30px; height:30px; border-radius:9px; background:var(--g-color); color:#fff;
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .num-card p{ font-size:14px; line-height:1.6; color:#2b2d36; }
+
+  #toTop{
+    position:fixed; right:26px; bottom:26px; width:46px; height:46px; border-radius:50%;
+    background:var(--ink); color:#fff; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.22); opacity:0; pointer-events:none; transition: opacity .25s ease, transform .2s ease;
+    z-index:90;
+  }
+  #toTop.show{ opacity:1; pointer-events:auto; }
+  #toTop:hover{ transform: translateY(-3px); }
+
+  #quickFab{
+    position:fixed; left:26px; bottom:26px; width:52px; height:52px; border-radius:16px;
+    background: linear-gradient(135deg, var(--c-1), var(--c-4)); color:#fff; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; z-index:95;
+    box-shadow:0 10px 28px -6px rgba(124,58,237,.5);
+    transition: transform .2s ease, border-radius .2s ease;
+  }
+  #quickFab:hover{ transform: translateY(-3px) scale(1.03); }
+  #quickFab.open{ border-radius:50%; }
+  #quickFab svg{ transition: transform .3s ease; }
+  #quickFab.open svg{ transform: rotate(45deg); }
+
+  #quickPanel{
+    position:fixed; left:26px; bottom:90px; width:280px; max-height:60vh; overflow-y:auto;
+    background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+    z-index:94; padding:14px; opacity:0; transform: translateY(10px) scale(.97); pointer-events:none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  #quickPanel.open{ opacity:1; transform: translateY(0) scale(1); pointer-events:auto; }
+  #quickPanel .qp-head{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--ink-soft); padding:4px 8px 10px;
+  }
+  #qpList{ list-style:none; margin:0; padding:0; }
+  #qpList li{
+    display:flex; align-items:center; gap:8px; border-radius:10px; padding:2px;
+  }
+  #qpList li a{
+    flex:1; display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink);
+    font-size:13px; padding:8px; border-radius:10px; transition:background .15s ease;
+  }
+  #qpList li a:hover{ background:var(--paper); }
+  .qp-idx{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; color:#fff;
+    background: var(--qc, var(--c-1)); padding:2px 6px; border-radius:6px;
+  }
+  .qp-toggle{ padding:8px; cursor:pointer; color:var(--ink-soft); opacity:.6; }
+  .qp-toggle:hover{ opacity:1; }
+  #qpList li.is-collapsed .qp-toggle svg{ transform: rotate(-90deg); }
+  #qpList li .qp-toggle svg{ transition: transform .3s ease; }
+
+  #empty-state{ display:none; padding:60px 0; text-align:center; color:var(--ink-soft); }
+  #empty-state.show{ display:block; }
+
+  footer.page-footer{
+    padding:30px 8vw 60px; color:var(--ink-soft); font-size:12.5px; font-family:'IBM Plex Mono',monospace;
+    border-top:1px solid var(--line); margin-top:30px;
+  }
+
+  @media (max-width: 980px){
+    main{ padding: 0 6vw 120px; }
+    .ayah-block .ayah-ar{ font-size:20px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; transition-duration:.001s !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body data-page="takwirnak">
+
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="burger-wrap">
+    <button id="navBurger" class="burger-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open navigation menu">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div id="navMenu" class="burger-menu"></div>
+  </div>
+</header>
+
+<div class="ref-bar">
+  <span class="ref-label">Source</span>
+  <a href="https://www.youtube.com/watch?v=a68CsB5JFLw" target="_blank" rel="noopener" class="ref-txt" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:1px;">Nouman Ali Khan</a>
+</div>
+
+<div class="page-title" id="top">
+  <span class="eyebrow">Tafsīr Notes · Sūrat at-Takwīr (81)</span>
+  <h1>"When the Sun Is <span class="accent-word">Wrapped Up</span>" [Sūrat at-Takwīr]</h1>
+  <div class="sub">Twenty-nine ayat in two movements: a cosmic camera pans across the Day of Resurrection — sun, stars, mountains, camels, beasts, oceans, souls — until every person knows what they have brought. Then an oath by the stars dismantles the fortune-tellers' claims and defends the delivery of revelation, the Messenger ﷺ, and ends with one question: "So where are you going?"</div>
+  <div class="tag-row">
+    <span class="tag">Ayat 1–29</span>
+    <span class="tag">Day of Resurrection</span>
+    <span class="tag">Kuwwirat</span>
+    <span class="tag">The Buried Girl</span>
+    <span class="tag">A Noble Messenger</span>
+    <span class="tag">Mashīʾah</span>
+  </div>
+</div>
+<div class="layout">
+
+  <div class="toc-wrap">
+    <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocPanelOuter">
+      <span class="toc-toggle-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Table of Contents</span>
+      </span>
+      <svg class="toc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="toc-panel-outer" id="tocPanelOuter">
+      <div class="toc-panel-inner">
+        <nav class="sidebar">
+    <div class="search-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="Search sections…">
+    </div>
+    <div class="nav-actions">
+      <button id="expandAll">Expand all</button>
+      <button id="collapseAll">Collapse all</button>
+    </div>
+
+    <div class="nav-group-label">Opening &amp; Language</div>
+    <ul>
+      <li><a href="#s-01" data-key="previous surah abasa naziat tammah sakhkhah trumpet camera shift two subjects" style="--g-color:var(--c-1)"><span class="sw"></span>Connecting to the Previous Sūrahs</a></li>
+      <li><a href="#s-02" data-key="idha idh when if in past tense future certainty inevitable" style="--g-color:var(--c-2)"><span class="sw"></span>“Idhā”: When — and Certain</a></li>
+      <li><a href="#s-03" data-key="noun first ism verb first word order frustration anger audience kafir skeptic tone" style="--g-color:var(--c-3)"><span class="sw"></span>Noun First: A Raised Voice</a></li>
+      <li><a href="#s-04" data-key="passive voice speaker speech political figure man was killed nature city subway sky" style="--g-color:var(--c-4)"><span class="sw"></span>The Passive: Speech Over Speaker</a></li>
+    </ul>
+
+    <div class="nav-group-label">The Cosmic Scenes (Ayat 1–6)</div>
+    <ul>
+      <li><a href="#s-05" data-key="shams kuwwirat takwir turban horse tail yukawwiru night day light" style="--g-color:var(--c-5)"><span class="sw"></span>The Sun Wrapped Up</a></li>
+      <li><a href="#s-06" data-key="nujum inkadarat kadar safa falling inkidad desert sky arizona" style="--g-color:var(--c-6)"><span class="sw"></span>The Stars Dull and Fall</a></li>
+      <li><a href="#s-07" data-key="jibal suyyirat sayr caravan casual naba pegs awtad uprooted" style="--g-color:var(--c-1)"><span class="sw"></span>Mountains Set in Motion</a></li>
+      <li><a href="#s-08" data-key="ishar ushara ten months pregnant camel wealth uttilat useless well burning building first pregnancy" style="--g-color:var(--c-2)"><span class="sw"></span>The Neglected She-Camels</a></li>
+      <li><a href="#s-09" data-key="wuhush wahsh ins hushirat hashr jam herding flood reversal animals together humans apart" style="--g-color:var(--c-3)"><span class="sw"></span>Wild Beasts Herded Together</a></li>
+      <li><a href="#s-10" data-key="bihar sujjirat oceans fire fuel pot coal hellfire underneath boiling over flood plural multitude super plural" style="--g-color:var(--c-4)"><span class="sw"></span>Oceans Set Ablaze</a></li>
+    </ul>
+
+    <div class="nav-group-label">The Human Scenes (Ayat 7–14)</div>
+    <ul>
+      <li><a href="#s-11" data-key="nufus nafs anfus zuwwijat pairing marriage three groups waqiah breath tanaffas tanafus back and forth" style="--g-color:var(--c-5)"><span class="sw"></span>Souls Paired</a></li>
+      <li><a href="#s-12" data-key="mawuda buried alive girl daughter quraysh ibn abbas victim asked voice oppressed dhanb parking ticket isa" style="--g-color:var(--c-6)"><span class="sw"></span>The Buried Girl Is Asked</a></li>
+      <li><a href="#s-13" data-key="suhuf nushirat scrolls deeds spread open bring to life nushur abasa revelation" style="--g-color:var(--c-1)"><span class="sw"></span>Scrolls Spread Open</a></li>
+      <li><a href="#s-14" data-key="sama kushitat kashata skin camel red rose reflection jahim suirat towering flame smoke faces abasa camera" style="--g-color:var(--c-2)"><span class="sw"></span>Sky Stripped, Hellfire Towering</a></li>
+      <li><a href="#s-15" data-key="jannah uzlifat zulfa muzdalifa honor award bright faces sujud homework shuara qaf verb first" style="--g-color:var(--c-3)"><span class="sw"></span>Paradise Brought Near</a></li>
+      <li><a href="#s-16" data-key="alimat nafs ahdarat jawab conclusion verb first natural knows test results reluctant presentation muhdara hadira" style="--g-color:var(--c-4)"><span class="sw"></span>Every Soul Knows What It Brought</a></li>
+    </ul>
+
+    <div class="nav-group-label">Reflections After the Break</div>
+    <ul>
+      <li><a href="#s-17" data-key="banih sons only daughters two pregnancies she camel buried girl contrast psyche" style="--g-color:var(--c-5)"><span class="sw"></span>Two Pregnancies and “His Sons”</a></li>
+      <li><a href="#s-18" data-key="social evils dawah society american problems youth riba infomercial somalia feed children universal appeal yasir khabbab best nation justice miskin mutaffifin" style="--g-color:var(--c-6)"><span class="sw"></span>The Qur'an Tackles Social Evils</a></li>
+    </ul>
+
+    <div class="nav-group-label">The Oath &amp; the Messenger (Ayat 15–25)</div>
+    <ul>
+      <li><a href="#s-19" data-key="fa connection actions beliefs iman amal cycle superstition astrology palm reading kahin jinn stars business allegation" style="--g-color:var(--c-1)"><span class="sw"></span>From Deeds to Beliefs: Fortune-tellers</a></li>
+      <li><a href="#s-20" data-key="fala uqsimu khunnas jawar kunnas deer shooting star jinn pelted shihab asas tanaffas night breath dawn control" style="--g-color:var(--c-2)"><span class="sw"></span>An Oath by Stars, Night &amp; Dawn</a></li>
+      <li><a href="#s-21" data-key="qawl kalam rasul karim jibril verbatim three defenses message delivery messenger" style="--g-color:var(--c-3)"><span class="sw"></span>The Word of a Noble Messenger</a></li>
+      <li><a href="#s-22" data-key="dhi quwwah arsh roof makin status muta obeyed volunteer security classified thamma amin najm" style="--g-color:var(--c-4)"><span class="sw"></span>Mighty, Stationed, Obeyed, Trustworthy</a></li>
+      <li><a href="#s-23" data-key="sahibukum companion space time neighbor majnun jinn jannah janin covered possessed ufuq horizon saw jibril" style="--g-color:var(--c-5)"><span class="sw"></span>Your Companion Is Not Mad</a></li>
+      <li><a href="#s-24" data-key="danin bakhil stingy information recipe pepsi accountant unseen shaytan rajim pelting root shatana shata burnt adam" style="--g-color:var(--c-6)"><span class="sw"></span>Not Withholding, Not a Devil</a></li>
+    </ul>
+
+    <div class="nav-group-label">The Conclusion (Ayat 26–29)</div>
+    <ul>
+      <li><a href="#s-25" data-key="fa ayna tadhhabun heart of surah question dhikr alamin reminder worlds istaghna humans jinn angels" style="--g-color:var(--c-1)"><span class="sw"></span>“So Where Are You Going?”</a></li>
+      <li><a href="#s-26" data-key="liman shaa yastaqim qama stand straight salah vertical sirat mustaqim upward elevated fatiha" style="--g-color:var(--c-2)"><span class="sw"></span>Standing Upright</a></li>
+      <li><a href="#s-27" data-key="mashia shaa shay thing concrete intention irada divine will human effort balance first step rabb alamin hidaya" style="--g-color:var(--c-3)"><span class="sw"></span>Mashīʾah: Our Will and His</a></li>
+      <li><a href="#s-28" data-key="conclusion beginning end divine will cosmic question thought action balance islam demands change" style="--g-color:var(--c-4)"><span class="sw"></span>Closing: From Thought to Action</a></li>
+    </ul>
+  </nav>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- 01 -->
+    <section class="class-section" id="s-01" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">01</span>
+        <h2>Connecting to the Previous Sūrahs</h2>
+        <button class="collapse-toggle" data-target="s-01" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-01">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Two names for the Last Day</h3>
+            <span class="code-badge">Aṭ-Ṭāmmah &amp; Aṣ-Ṣākhkhah</span>
+          </div>
+          <ul class="points">
+            <li>The two preceding sūrahs each described the events of the Last Day with one striking word: <b>aṭ-Ṭāmmah</b> (an-Nāziʿāt) — the overwhelming, engulfing, all-surrounding calamity — and <b>aṣ-Ṣākhkhah</b> (ʿAbasa).</li>
+            <li>Aṣ-Ṣākhkhah refers to the second blowing of the Trumpet: the screeching, deafening blast that initiates the resurrection.</li>
+            <li>At-Takwīr opens almost as an elaboration of those two words, depicting the Day of Judgment and Resurrection with overwhelming, profound, graphic imagery.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The camera shifts focus</h3>
+            <span class="code-badge">From the People to the Sky</span>
+          </div>
+          <ul class="points">
+            <li>ʿAbasa ended with a personal image of what happens to people once the Blast sounds: each person running away from his own family members.</li>
+            <li>Now it is as though the camera has turned toward the sky — what is happening up there while all this goes on below — moving to the sun, then the stars, then down to the mountains and beyond.</li>
+            <li>The previous sūrah showed the chaos within the people; this one shows another scene of the same Day: the sky and everything else on earth — the bigger picture.</li>
+            <li>In its opening, this sūrah is deeply connected to (almost a conclusion of) the previous few sūrahs, describing the resurrection in great depth and with very powerful imagery.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>A second subject halfway in</h3>
+            <span class="code-badge">The Messenger and the Message</span>
+          </div>
+          <ul class="points">
+            <li>Resurrection imagery is not the only subject. Almost halfway in, the sūrah shifts to something discussed before: the validity of Muhammad ﷺ as a messenger, and the fact that the message coming to him is the truth.</li>
+            <li>How the two subjects mentioned in ʿAbasa connect perfectly and integrally with what is mentioned here is explained once the lesson reaches that point.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="class-section" id="s-02" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">02</span>
+        <h2>“Idhā”: When — and Certain</h2>
+        <button class="collapse-toggle" data-target="s-02" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-02">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Idh vs idhā</h3>
+            <span class="code-badge">Two Words for “When”</span>
+          </div>
+          <ul class="points">
+            <li><b>Idhā</b> literally means “when.” In English, “when” works for both past and future: “when I go to the office” / “when I went to the office.”</li>
+            <li>Arabic separates them. For the past it uses <b>idh</b> — e.g. “idh jāʾatkum junūd,” when armies came upon you (al-Aḥzāb 33:9). For the future it uses <b>idhā</b>.</li>
+            <li>So with idhā, the context is already pushed into — or alluding to — the future.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>A past-tense verb about the future</h3>
+            <span class="code-badge">Certain as the Past Itself</span>
+          </div>
+          <ul class="points">
+            <li>An interesting feature of Arabic: after idhā you may use a past- or present-tense verb, yet idhā has already made the statement future.</li>
+            <li>Classical Arabic tenses aren't used the way we use them in today's rudimentary speech, where past means past, present means present and future means future — they carried other functions.</li>
+            <li>One function of using the past tense for a statement known to be about the future (which looks like a literary contradiction): it presents something as certain — as certain as the past itself; guaranteed, unflinching, inevitable.</li>
+            <li>So we don't find a present-tense verb here; we find <b>kuwwirat</b> — passive and past tense. Both the past tense and the passive (discussed below) add emphasis.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>If vs when</h3>
+            <span class="code-badge">In vs Idhā</span>
+          </div>
+          <ul class="points">
+            <li>English also has “if” and “when”: “when I go to work I'll bring something back” vs “if I go to work…”. “If” is used when you're not sure; “when” when there is certainty.</li>
+            <li>The Qur'an sometimes uses <b>in</b> (“if”), implying it may or may not happen. Idhā is used for what will definitely happen — far more certain than “if.”</li>
+            <li>In the ayat ahead, these idhā-statements come in quick succession.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="class-section" id="s-03" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">03</span>
+        <h2>Noun First: A Raised Voice</h2>
+        <button class="collapse-toggle" data-target="s-03" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-03">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Breaking normal word order</h3>
+            <span class="code-badge">Ism Before Fiʿl</span>
+          </div>
+          <ul class="points">
+            <li>Normally the Arab speaks with the verb first — the expected phrasing would be “idhā kuwwirat ash-shams.”</li>
+            <li>Bringing the noun (<b>ism</b>) — ash-shams, the sun — earlier already signals an abnormality in speech, a mode used on a number of occasions.</li>
+            <li>One occasion: speaking to someone who doesn't believe what you're saying. You raise your voice and phrase it to be more believable. The fronted noun illustrates the speaker's frustration, anger, even volume — when it didn't have to come first.</li>
+            <li>So it isn't just “when the sun is wrapped up” (the normal translation) but “when, in fact, the sun does get wrapped up” — that “in fact” is the raised voice addressed to the disbeliever.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Tone reveals the audience</h3>
+            <span class="code-badge">Who Is Being Addressed?</span>
+          </div>
+          <ul class="points">
+            <li>These considerations matter because the style, emotive tone and verbiage tell us whom Allah is speaking to in a given sūrah.</li>
+            <li>The Qur'an is guidance and discourse for all humanity, and humanity contains many kinds of people: the good, those in the middle, those who've never heard anything before, and those adamant in disbelief.</li>
+            <li>Though all of it is for mankind, the tone identifies the first and primary audience. Here it is the worst of the kāfir — the worst skeptic, the one in doubt, the cynic — who, as seen in the previous two sūrahs, spoke of the Hour in very casual terms and didn't take it seriously.</li>
+            <li>So a very threatening tone is used from the very beginning of this sūrah.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="class-section" id="s-04" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">04</span>
+        <h2>The Passive: Speech Over Speaker</h2>
+        <button class="collapse-toggle" data-target="s-04" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-04">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Allah does not mention Himself</h3>
+            <span class="code-badge">The Literary Function of the Passive</span>
+          </div>
+          <ul class="points">
+            <li>In describing these events Allah doesn't say “when Allah wraps up the sun”; He says “when the sun has been wrapped up / folded up.”</li>
+            <li>Part of the psychology and eloquence (balāghah) of Arabic is considering whom you're speaking to — and these ayat address the most vicious, most skeptical kuffār, who make the most light of these matters.</li>
+            <li>The first thing they disbelieve isn't even the Hour itself: they are skeptical that this message is from Allah at all.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Speaker vs speech</h3>
+            <span class="code-badge">Pre-Judgment Blocks Listening</span>
+          </div>
+          <ul class="points">
+            <li>Communication has two things: the speaker and the speech. When you don't trust someone, you've passed judgment before they even open their mouth — whatever they say, “I don't want to hear it, I won't be impressed.”</li>
+            <li>Think of a political figure you disagree with: you see them come to the podium and already decide they're going to say something invalid. This is a human condition.</li>
+            <li>To overcome it, Allah speaks in the passive: don't think about the speaker — think about the speech. The passive highlights the idea itself without highlighting who is saying it.</li>
+            <li>Example: “a man was killed” doesn't highlight who told me or who killed; it highlights the act and the victim.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>What the Arab stared at all day</h3>
+            <span class="code-badge">Sun, Stars, Open Sky</span>
+          </div>
+          <ul class="points">
+            <li>So Allah highlights the sun, the stars and other things the Arab looked at all day — the most inescapable things in his view.</li>
+            <li>Our times are very different. The speaker, now living south of New York, notices people there more in touch with nature; but in the city you take the train and subway to work or college and walk like zombies, never even looking at the sky.</li>
+            <li>When grass or a weed pushes through a crack in the pavement, it looks out of place — yet it's the only natural thing there; everything else is out of place. We live in an unnatural, artificial reality.</li>
+            <li>The Arab wasn't like that. He was always in touch with nature: the entire night sky before him, often his only roof, sleeping in the open rather than in an apartment or house.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="class-section" id="s-05" style="--g-color:var(--c-5); --g-tint:var(--c-5-tint);">
+      <div class="class-head">
+        <span class="idx">05</span>
+        <h2>The Sun Wrapped Up</h2>
+        <button class="collapse-toggle" data-target="s-05" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-05">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 1</span>
+          <p class="ayah-ar arabic">إِذَا ٱلشَّمْسُ كُوِّرَتْ ﴿1﴾</p>
+          <p class="ayah-en">"When the sun is wrapped up [in darkness]" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Kuwwirat and the turban</h3>
+            <span class="code-badge">Root K-W-R: To Wrap Up</span>
+          </div>
+          <ul class="points">
+            <li><b>Shams</b> is the most common name for the sun. <b>Takwīr</b>, the infinitive, is the sūrah's name; its root letters mean to wrap something up.</li>
+            <li>Arabic has other words for wrapping, but this one is used for turbans more than anything else — one wraps (kawwara) a turban around the head.</li>
+            <li>The only other usage found in Arabic literature: horses swinging their tails in circles.</li>
+            <li>Commentators explain: a turban is a long cloth wound round and round, closing something off. The sun's light is stretched out like that long cloth — and on that Day Allah will wrap it up, fold it up.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The only other Qurʾānic occurrence</h3>
+            <span class="code-badge">He Folds the Night Over the Day</span>
+          </div>
+          <ul class="points">
+            <li>The verb occurs in only one other place: Allah is the One who folds the night over the day and the day over the night (az-Zumar 39:5).</li>
+            <li>As a head wrapped in a turban becomes invisible little by little, the day loses its light little by little until it's completely closed off.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Two understandings</h3>
+            <span class="code-badge">Light Removed, or the Sun Covered</span>
+          </div>
+          <ul class="points">
+            <li>One implication: it refers specifically to the light — hence the explanation that the sun is “darkened,” its light wrapped up and taken away.</li>
+            <li>Others take it more literally: the sun itself will look as though it is wrapped or folded up in something — you'll see it, but it no longer gives off light, as if something covers it or hovers around it.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="class-section" id="s-06" style="--g-color:var(--c-6); --g-tint:var(--c-6-tint);">
+      <div class="class-head">
+        <span class="idx">06</span>
+        <h2>The Stars Dull and Fall</h2>
+        <button class="collapse-toggle" data-target="s-06" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-06">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 2</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتْ ﴿2﴾</p>
+          <p class="ayah-en">"And when the stars fall, dispersing" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Inkadarat: losing brilliance</h3>
+            <span class="code-badge">Kadar vs Ṣafāʾ</span>
+          </div>
+          <ul class="points">
+            <li>A commentator ties kuwwirat to the next word: the stars become victims of <b>inkidār</b>.</li>
+            <li>Kadar means to lose color, to lose brilliance. Its antonym is <b>ṣafāʾ</b> — pure, crystal clear. So the stars will become dull.</li>
+            <li>But he says the essence of the word is actually falling. So first the stars grow dull, then they fall.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>A sky we no longer see</h3>
+            <span class="code-badge">The Desert Night</span>
+          </div>
+          <ul class="points">
+            <li>Because of pollution and other factors we hardly see the stars; but travel to less polluted places — upstate New York, Arizona — and look at the desert sky: it's a different sky you won't even recognize, so beautifully has Allah adorned it with stars.</li>
+            <li>Stars are one of the most brilliant features of night, especially in the desert — and Allah first mentions them becoming dull and stale in color and brilliance, then falling.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Day's and night's crown jewels lost</h3>
+            <span class="code-badge">What's Happening in the Sky</span>
+          </div>
+          <ul class="points">
+            <li>Two things have now happened: the most brilliant feature of the day has collapsed, and so has the most stellar feature of the night.</li>
+            <li>The moon is in one place, but the stars are everywhere — wherever you turn you see them. That too has lost its brilliance and is falling apart.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="class-section" id="s-07" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">07</span>
+        <h2>Mountains Set in Motion</h2>
+        <button class="collapse-toggle" data-target="s-07" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-07">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 3</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلْجِبَالُ سُيِّرَتْ ﴿3﴾</p>
+          <p class="ayah-en">"And when the mountains are removed" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Moving casually</h3>
+            <span class="code-badge">Suyyirat — Noun First Again</span>
+          </div>
+          <ul class="points">
+            <li>Even the mountains will be made to move, casually.</li>
+            <li>A similar ayah appeared in an-Nabaʾ (78:20), but there the verb came first. Here the noun comes first — more emphatic, because it addresses a tougher, more adamant kāfir. The language here is tough.</li>
+            <li>Earlier (an-Nabaʾ) Allah mentioned the mountains He pegged deep into the ground; now He says they'll be uprooted and float about.</li>
+            <li><b>Sayr</b> is used for casual walking. A caravan (sayyārah) here doesn't mean a modern Dodge Caravan but the old caravan of camels, horses and luggage — soft, easy travel. It's like taking a stroll in a garden: not rough movement — they just float away.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Eyes that can't believe</h3>
+            <span class="code-badge">Sun → Stars → Mountains</span>
+          </div>
+          <ul class="points">
+            <li>First you can't believe your eyes at what is happening to the sun; then you see the stars falling; then your eyes go to the mountains, and they seem to be moving.</li>
+            <li>In the Arab's desert environment, many of the wild animals and beasts they feared lived up in or near the mountains — more greenery, caves and hiding places for dangerous animals (which sets up a later scene).</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="class-section" id="s-08" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">08</span>
+        <h2>The Neglected She-Camels</h2>
+        <button class="collapse-toggle" data-target="s-08" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-08">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 4</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلْعِشَارُ عُطِّلَتْ ﴿4﴾</p>
+          <p class="ayah-en">"And when full-term she-camels are neglected" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Ten months pregnant</h3>
+            <span class="code-badge">The Most Precious Wealth</span>
+          </div>
+          <ul class="points">
+            <li><b>ʿIshār</b> is the plural of ʿushārāʾ: she-camels ten months pregnant, from ʿashr (ten).</li>
+            <li>This was extremely important to the Arab. Commentators note Allah highlighted it because it was the most noble, precious and coveted of their wealth, and the most honored of camels.</li>
+            <li>It was serious investment, a pride and joy — like owning a “high roller” today, or a good piece of real estate. A status symbol worth a lot of money.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>ʿUṭṭilat: left useless</h3>
+            <span class="code-badge">Put to Waste</span>
+          </div>
+          <ul class="points">
+            <li><b>ʿUṭṭilat</b> literally means to become useless, or to be left uncared for.</li>
+            <li>The Arabs even used it for a woman not decked out in jewelry — as if she had nothing to do and was useless in society, since adornment (zīnah) was seen as her purpose. The speaker notes the male-chauvinist attitude embedded in that old usage.</li>
+            <li>A person whose boss says “I don't have any more work for you, you can go” has been put to waste (muʿaṭṭal).</li>
+            <li>The Qur'an uses it for a destroyed town: “an abandoned well” (bi'r muʿaṭṭalah, al-Ḥajj 22:45). A well is useful, but when the town is overturned and everyone dead, it simply goes to waste.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Only survival matters</h3>
+            <span class="code-badge">The Psychology of the Ayah</span>
+          </div>
+          <ul class="points">
+            <li>Ordinarily such a camel had security around it: a good fence, a rope, maybe branded with the owner's name — a precious asset never left alone.</li>
+            <li>On that Day, when its owner sees the sun wrapped, the stars falling and the mountains moving, it becomes useless to him; he no longer cares, and it wanders about uncared for.</li>
+            <li>In a burning building you don't talk about your 401(k) or how your investments are doing — your only problem is getting out. In a plane crash or shipwreck, with people in the water, nobody cares where their iPod or laptop went. Everything is useless except survival.</li>
+            <li>Remember: this is the <b>first pregnancy</b> mentioned in the sūrah. There are two, and the connection between them is poetic and beautiful.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="class-section" id="s-09" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">09</span>
+        <h2>Wild Beasts Herded Together</h2>
+        <button class="collapse-toggle" data-target="s-09" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-09">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 5</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلْوُحُوشُ حُشِرَتْ ﴿5﴾</p>
+          <p class="ayah-en">"And when the wild beasts are gathered" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Waḥsh: the untamable</h3>
+            <span class="code-badge">Opposite of Ins</span>
+          </div>
+          <ul class="points">
+            <li><b>Waḥsh</b> is an animal with no affection for other creatures on land; it cannot be domesticated — a wild animal that attacks on sight.</li>
+            <li>Waḥsh is the opposite of <b>ins</b>: a human being who has affection and can show it to other creatures.</li>
+            <li>Another usage in Arabic literature: saying a man walked the earth in this state means he walked by himself, no one around him — showing he was hard to get along with. The two are parallel: the dangerous wild animal is also usually alone.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Ḥushirat: driven against their will</h3>
+            <span class="code-badge">Ḥashr vs Jamʿ</span>
+          </div>
+          <ul class="points">
+            <li><b>Ḥashr</b> differs from jamʿ (to gather). Ḥashr is commonly used for gathering too, but specifically for herding animals.</li>
+            <li>Herded animals don't gather of their own accord; they're forced, as a shepherd drives his flock forward.</li>
+            <li>Hence one name of the Day of Resurrection is the Day of Herding (Yawm al-Ḥashr): all human beings, against their will, will be herded toward one field where everyone is questioned.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Predator beside prey</h3>
+            <span class="code-badge">A Larger Fear</span>
+          </div>
+          <ul class="points">
+            <li>Herding suggests domesticated animals, yet Allah names the wild ones — animals that would never stand next to each other.</li>
+            <li>The closest thing we might see: a terrible flood leaving one small patch of land, where animals that would otherwise be at each other's throats stand together, both afraid of the water — not caring that their food or their killer is beside them.</li>
+            <li>With mountains collapsing and the sun falling apart, these animals lose their natural instinct to attack or fear one another; they're herded together, one on top of another.</li>
+            <li>Another meaning of ḥashr: being gathered by force, literally crammed on top of each other — this is the animals' state.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Everything reversed</h3>
+            <span class="code-badge">A Contrast With ʿAbasa</span>
+          </div>
+          <ul class="points">
+            <li>In the previous sūrah, human beings were running away from each other — even from those they were always with. In this sūrah, the animals run toward one another.</li>
+            <li>By nature these animals would never be herded together and humans would stay together; that nature is gone. Everything we are used to has been reversed — “reverse engineered.”</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="class-section" id="s-10" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">10</span>
+        <h2>Oceans Set Ablaze</h2>
+        <button class="collapse-toggle" data-target="s-10" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-10">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 6</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلْبِحَارُ سُجِّرَتْ ﴿6﴾</p>
+          <p class="ayah-en">"And when the seas are filled with flame" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Even the oceans</h3>
+            <span class="code-badge">A “Super Plural”</span>
+          </div>
+          <ul class="points">
+            <li>“Even” the oceans: <b>biḥār</b> is a plural of multitude — all bodies of water, collectively, every one of them.</li>
+            <li>Arabic doesn't just have singular, dual and plural; it also has what could be called a “super plural,” and this is one — the vast multitudes of bodies of water will all experience this.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Sujjirat: a pot stoked with fuel</h3>
+            <span class="code-badge">Water Becomes Fuel</span>
+          </div>
+          <ul class="points">
+            <li>The expression is used when you fill a large pot with coal and fuel and throw fire into it — not just flammable things, but things used to excite flames. That's the worst kind of fire.</li>
+            <li>One implication: the ocean water itself becomes fuel for fire — water, which we think of as the opposite of exciting flames and use to put them out, will on that Day excite them.</li>
+            <li>Our nearest comparison: sprinkle a few drops of water on a fire and it sparks up. That fire will be so powerful the whole ocean will seem like drops thrown into it.</li>
+            <li>Because of this, some scholars held that Hellfire is located beneath the oceans, and when exposed, the ocean will be like a drop thrown into a flame — exploding.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>A figurative reading</h3>
+            <span class="code-badge">Boiling Over Its Boundaries</span>
+          </div>
+          <ul class="points">
+            <li>It may be allegory: when flames under a pot are overexcited, its contents burst out — so the oceans may no longer stay within their boundaries, blowing out, overwhelmed by flames beneath or by catastrophic events on earth, with flooding everywhere.</li>
+            <li>Some commented that perhaps the animals are herded together because they see this boiling water coming toward them.</li>
+            <li>So the oceans boiling over could be figurative, and it could also be literal.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Bad to worse to worse</h3>
+            <span class="code-badge">The Escalation So Far</span>
+          </div>
+          <ul class="points">
+            <li>Notice: none of these scenes so far were about human beings — they were about animals or huge things like the ocean, mountains and sun.</li>
+            <li>And each item is worse than the one before — building toward what comes next.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="class-section" id="s-11" style="--g-color:var(--c-5); --g-tint:var(--c-5-tint);">
+      <div class="class-head">
+        <span class="idx">11</span>
+        <h2>Souls Paired</h2>
+        <button class="collapse-toggle" data-target="s-11" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-11">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 7</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلنُّفُوسُ زُوِّجَتْ ﴿7﴾</p>
+          <p class="ayah-en">"And when the souls are paired" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Nufūs and zuwwijat</h3>
+            <span class="code-badge">Every Individual, Paired</span>
+          </div>
+          <ul class="points">
+            <li>And now the worst so far: when the persons… <b>Nafs</b> has two plurals that occur in the Qur'an: <b>anfus</b>, the weaker (plural of few), and <b>nufūs</b>, the multiplied plural (plural of multitude) — like other paired plural patterns. Nufūs means every single individual, all of them together.</li>
+            <li><b>Zawwaja</b> means to pair things. It's used for marriage — a father marrying off his daughter says, “I paired you with this man.”</li>
+            <li>Here it's used in a larger sense. A statement recorded in the tafsīr of this ayah: those who did good will be paired with those who did good in Jannah, and those who did evil with those who did evil in the Fire.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Three opinions</h3>
+            <span class="code-badge">Who Is Paired With What?</span>
+          </div>
+          <ul class="points">
+            <li>A commentator lists three opinions: (1) every group paired with its own kind — the same as the statement above; (2) the souls that departed the bodies are paired with their bodies again; (3) people are paired, each with their own deeds.</li>
+            <li>The strongest Qurʾānic support is for the first: elsewhere Allah says you will be paired into three large groups (azwājan thalāthah, al-Wāqiʿah 56:7) — the people of the right hand, the people of the left, and the foremost.</li>
+            <li>So this ayah may complement that passage found elsewhere.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>What “nafs” really means</h3>
+            <span class="code-badge">Always Moving Back and Forth</span>
+          </div>
+          <ul class="points">
+            <li>Nafs is commonly translated “soul,” but that's probably not a good translation; the root has many derivatives.</li>
+            <li><b>Anfās</b> are breaths; <b>tanaffas</b> (coming later in this sūrah) is to take a breath, inhale and exhale.</li>
+            <li><b>Tanāfus</b> is competing in a spirit of healthy, friendly competition — not with animosity — like Qur'an competitions for kids (which, the speaker jokes, are often not so friendly).</li>
+            <li>Common thread: back and forth. The nafs is always going back and forth between the states Allah describes — never in one place: moving toward a desire, getting it, then moving toward embarrassment and humiliation; or relaxed, then moving out of relaxation toward another desire. Always in motion — that's the essence of the word.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="class-section" id="s-12" style="--g-color:var(--c-6); --g-tint:var(--c-6-tint);">
+      <div class="class-head">
+        <span class="idx">12</span>
+        <h2>The Buried Girl Is Asked</h2>
+        <button class="collapse-toggle" data-target="s-12" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-12">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verses 8–9</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلْمَوْءُۥدَةُ سُئِلَتْ ﴿8﴾ بِأَىِّ ذَنۢبٍ قُتِلَتْ ﴿9﴾</p>
+          <p class="ayah-en">"And when the girl [who was] buried alive is asked For what sin she was killed" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Mawʾūdah</h3>
+            <span class="code-badge">The Scariest Ayah for the Kāfir</span>
+          </div>
+          <ul class="points">
+            <li>For the worst kind of kāfir, this is probably one of the scariest ayat.</li>
+            <li><b>Mawʾūdah</b> is a feminine passive (objective) noun from waʾada: to bury someone alive. It's the word for the girl who was buried alive.</li>
+            <li>A hadith (the speaker was looking up its narrator) states that the one who went and buried the child, and the one who commanded it — the father — will both end up in the Hellfire.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Why they did it</h3>
+            <span class="code-badge">Ignorant (Jāhilī) Culture</span>
+          </div>
+          <ul class="points">
+            <li>In court you ask the criminal whether he did it. Here, though, it is the victim who is asked — even she will be questioned. This is very powerful, and in many ways an attack on Quraysh.</li>
+            <li>According to Ibn ʿAbbās, a daughter's birth was an ugly event: a woman about to give birth would go to a ditch; if it was a boy, well and good; if a girl, they'd “take care of it” right there — bury it alive.</li>
+            <li>Why? It questioned their manhood — “you're not man enough to have a son” — a superstition. And if she grew up, she would be given to another man, maybe from another tribe, a source of humiliation for their tribe. A girl's birth was an embarrassment.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Remnants today</h3>
+            <span class="code-badge">“InshāʾAllāh, Next Time”</span>
+          </div>
+          <ul class="points">
+            <li>Sadly, remnants exist in the Muslim world: when a boy is born everyone congratulates you; when a girl is born they say, “Oh, inshāʾAllāh next time” — a horrible thing to say.</li>
+            <li>Allah did not guarantee Jannah for having two or three sons, but His Messenger ﷺ did guarantee Jannah for raising three daughters properly — so when someone has a daughter, the duʿāʾ should be “inshāʾAllāh two more.”</li>
+            <li>Seeing sons as strength and daughters as weakness, embarrassment or a liability is really the mushrik's mentality — a reversed, horrible attitude.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Giving a voice to the voiceless</h3>
+            <span class="code-badge">Why the Victim Is Asked</span>
+          </div>
+          <ul class="points">
+            <li>Why not ask the killer? At her birth, her father was in charge. Could anyone question him? Could she complain, speak, or defend herself? Nobody was there to hear her voice; he had complete autonomy and control over her.</li>
+            <li>Now Allah gives a voice to the one who had none in this world. A powerful Qurʾānic lesson: among the first things on that Day, those who couldn't speak for themselves — the oppressed whose cries no one heard, or who were powerless even when heard — will be empowered and asked first.</li>
+            <li>Some commentators explain that because these people waited desperately for justice for so long, when the chaos settles they'll be the first dealt with.</li>
+            <li>Another commentator notes: asking her rather than the killer shows the incredible extent of Allah's anger at him — he doesn't even deserve to be spoken to before being punished. Allah speaks to the victim, then executes the punishment without turning to him.</li>
+            <li>This is a Qurʾānic style for those Allah is extremely angry with: regarding the Christians who ascribed a son to Allah, Allah doesn't scold them on Judgment Day — instead there is a dialogue with ʿĪsā (AS): “Did you say to people…?” (al-Māʾidah 5:116), though Allah already knows. They don't deserve to be addressed; the crime is too great.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Bi-ayyi dhanbin qutilat</h3>
+            <span class="code-badge">For What Crime, Exactly?</span>
+          </div>
+          <ul class="points">
+            <li>ʿAbasa left some things general — “May man be destroyed; how great his disbelief!” Here is the expression of that disbelief: he's willing to do this to a baby girl in his own society.</li>
+            <li>The root of all good is faith, and the root of all evil its absence; without īmān in Allah, every other evil seems minor and becomes possible.</li>
+            <li><b>Dhanb</b> can be used for the smallest infraction — on the street, a parking ticket would count. It can be big or small.</li>
+            <li>So the question is: can you find even the smallest bit of a crime this girl committed to deserve being killed? Not even a huge sin — anything at all?</li>
+            <li>No one ever thought they'd be held accountable for this; they walked away as if nothing happened — it was part of the culture. Kill someone from another tribe and that tribe at least comes asking; here there was no sense of consequence at all.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="class-section" id="s-13" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">13</span>
+        <h2>Scrolls Spread Open</h2>
+        <button class="collapse-toggle" data-target="s-13" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-13">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 10</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلصُّحُفُ نُشِرَتْ ﴿10﴾</p>
+          <p class="ayah-en">"And when the pages are made public" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>That's not the only thing</h3>
+            <span class="code-badge">Records Brought to Life</span>
+          </div>
+          <ul class="points">
+            <li>Allah first mentions something they'd never have thought twice about — then says that's not the only thing exposed.</li>
+            <li><b>Ṣuḥuf</b> here are the scrolls of recorded deeds — laid out, spread out, opened up.</li>
+            <li><b>Nushirat</b>: the root came in the previous sūrah (“then when He wills, He resurrects him”). It means to spread out and also to bring to life — as though the scrolls are spread and their contents come to life before the people.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Two kinds of ṣuḥuf</h3>
+            <span class="code-badge">Revelation and Record</span>
+          </div>
+          <ul class="points">
+            <li>ʿAbasa also had ṣuḥuf — honored scrolls referring to revelation. Here the ṣuḥuf are the scrolls containing all your deeds.</li>
+            <li>If you don't care about those, you'll be in trouble with these. Those scriptures came so you can fix these scrolls being recorded — the two complement each other.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Why the sky comes now</h3>
+            <span class="code-badge">A Deliberate Break</span>
+          </div>
+          <ul class="points">
+            <li>After the sun, stars and mountains, you'd expect to hear about the sky back there — but there's a break, and the sky is mentioned here. That has literary functions seen immediately in the next ayat.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="class-section" id="s-14" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">14</span>
+        <h2>Sky Stripped, Hellfire Towering</h2>
+        <button class="collapse-toggle" data-target="s-14" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-14">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verses 11–12</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلسَّمَآءُ كُشِطَتْ ﴿11﴾ وَإِذَا ٱلْجَحِيمُ سُعِّرَتْ ﴿12﴾</p>
+          <p class="ayah-en">"And when the sky is stripped away And when Hellfire is set ablaze" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Kushiṭat: the sky skinned</h3>
+            <span class="code-badge">A Butcher's Word</span>
+          </div>
+          <ul class="points">
+            <li><b>Samāʾ</b> literally means that which is above — commonly “sky,” but a little more comprehensive.</li>
+            <li><b>Kashaṭa</b>: to skin a camel after slaughter — one of the first things a butcher does before he starts chopping. The peeled skin itself is also named from this root.</li>
+            <li>It could be literal — the sky feeling like it has a skin being peeled — but the imagery is more appropriate to understand.</li>
+            <li>Elsewhere Allah says the sky on that Day will turn red like a rose (ar-Raḥmān 55:37). When you peel an animal's skin, what's exposed is red flesh and blood: the sky will turn blood red, as if skinned.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Why would the sky turn red?</h3>
+            <span class="code-badge">The Sky Reflects the Earth</span>
+          </div>
+          <ul class="points">
+            <li>The sky reflects what's on the earth — it looks blue, especially over the ocean, because of that reflection.</li>
+            <li>So something must be happening on earth so vicious in color that even the sky has turned red. The next ayah reveals it.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Suʿʿirat: flames that tower</h3>
+            <span class="code-badge">More Than “Blazed”</span>
+          </div>
+          <ul class="points">
+            <li>Even the Hellfire (<b>al-Jaḥīm</b>) — vicious, glaring and staring — will be <b>suʿʿirat</b>: fed so the fire towers higher and higher.</li>
+            <li>“Blazed” is too common — many words in the Qur'an get translated “blazed.” This is a towering flame, so high its redness affects the sky's texture, making it look peeled.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The camera cuts back to ʿAbasa</h3>
+            <span class="code-badge">Here the Fire, There the Faces</span>
+          </div>
+          <ul class="points">
+            <li>At the end of ʿAbasa, some faces have black dust on them, overwhelmed with black smoke — smoke from what? From this blazing torch of a fire, blackening them.</li>
+            <li>The two are connected: this is the fire; those are the faces. Like camera angles in film — look here, then there — the language of the Qur'an makes you visualize.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="class-section" id="s-15" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">15</span>
+        <h2>Paradise Brought Near</h2>
+        <button class="collapse-toggle" data-target="s-15" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-15">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 13</span>
+          <p class="ayah-ar arabic">وَإِذَا ٱلْجَنَّةُ أُزْلِفَتْ ﴿13﴾</p>
+          <p class="ayah-en">"And when Paradise is brought near" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Uzlifat: already existing, waiting</h3>
+            <span class="code-badge">Passive Form</span>
+          </div>
+          <ul class="points">
+            <li>Such a beautiful word: when the lush garden is brought near. The passive form shows, first, that Paradise already exists — otherwise it would be “created,” not “brought near.” It is waiting for the believers. May Allah enter all of us into Paradise.</li>
+            <li>In ʿAbasa there were other faces: bright, as though looking at something brilliant, laughing, unable to wipe the smile off. What had they seen? Jannah brought close.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Zulfā: closeness as honor</h3>
+            <span class="code-badge">An Award Ceremony</span>
+          </div>
+          <ul class="points">
+            <li><b>Zulf</b> means a portion, a great portion of something; <b>zulfā</b> means status — when Allah says someone has a high status with Us, He uses zulfā.</li>
+            <li>Allah didn't use a neutral word for “bring close.” A related word you may know: <b>Muzdalifah</b>, the region near Minā — called the “close-by place,” and also an honored place.</li>
+            <li>When someone is brought close, it's to honor them. So Paradise is brought close in honor of the believers — depicted as an honorary gift, like an award ceremony.</li>
+            <li>A hadith (reported by Muslim, per the speaker) uses a variation of the word: draw near to Allah — honor yourself by coming closer to Allah through an act of worship whenever you want to come close. It's narrated in both singular and plural forms. (The exact act is unclear in the recording.)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Homework: the verb-first version</h3>
+            <span class="code-badge">Easy Form vs Shocking Form</span>
+          </div>
+          <ul class="points">
+            <li>Allah says elsewhere “wa uzlifati al-jannatu lil-muttaqīn” — verb first, the normal form (the speaker leaves finding it as homework; it appears in ash-Shuʿarāʾ 26:90 and Qāf 50:31).</li>
+            <li>There, the easy sentence form illustrates how easy it is for Allah to bring Jannah close to the believers.</li>
+            <li>Here, noun first, He speaks to the kāfir who thinks the only things close to the believers are destruction and poverty: no — what's being brought close to them, and the honor given to them, is Jannah itself.</li>
+            <li>We assume talk of Jannah is addressed to believers; here Allah is “slapping” the disbelievers: the honor is coming to the believers.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="class-section" id="s-16" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">16</span>
+        <h2>Every Soul Knows What It Brought</h2>
+        <button class="collapse-toggle" data-target="s-16" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-16">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 14</span>
+          <p class="ayah-ar arabic">عَلِمَتْ نَفْسٌ مَّآ أَحْضَرَتْ ﴿14﴾</p>
+          <p class="ayah-en">"A soul will [then] know what it has brought [with it]." — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The answer to every “when”</h3>
+            <span class="code-badge">A Natural Conclusion</span>
+          </div>
+          <ul class="points">
+            <li>All the previous statements are idhā-clauses. “When I finish my job, when I write my paper…” — and you stop, the listener asks, “Then what?” A “when” statement needs a concluding remark (jawāb).</li>
+            <li>The conclusion of all of them is one sentence: every person knows what it has brought forward — what he or she has to present before Allah.</li>
+            <li>This sentence begins with a verb. All the others began with a noun; this uses the normal form because the conclusion isn't some hard-to-imagine concept. Everyone already knows inside what they've done — even the kāfir.</li>
+            <li>The sun wrapped, stars falling, mountains moving, oceans boiling may seem unnatural to you, so stronger language was used; but this is deep in your psyche — the language transitions to show it's already within you.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>It applies to each scene</h3>
+            <span class="code-badge">Only Concerned With Himself</span>
+          </div>
+          <ul class="points">
+            <li>The jawāb goes back to every ayah: when the sun is folded he thinks, what do I have to present for myself? He looks at the stars — same conclusion. The mountains moving — same.</li>
+            <li>He sees the pregnant she-camels wandering — he doesn't care; only about what he has to show for himself. The vicious animals standing together — still concerned only with himself.</li>
+            <li>This echoes the most beautiful line of ʿAbasa: every person on that Day will have a preoccupation making him indifferent to everything around him. He sees it all; his conclusion: I know what's coming. That's all he can think about.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Too late now</h3>
+            <span class="code-badge">The Unprepared Student</span>
+          </div>
+          <ul class="points">
+            <li>In ʿAbasa Allah gave the human being an opportunity: He created him from a drop, precisely proportioned him, laid out and facilitated the path of guidance, then gave him death and placed him in his grave. All of that was time to fix himself and have something to show.</li>
+            <li>Its conclusion: man has not fulfilled what his Lord commanded him — he didn't do it justice.</li>
+            <li>Like a child who didn't do the homework or study: before the test results are even handed back, he knows deep inside what he got. You had the chance to study and prepare; now you know what's coming.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Aḥḍarat: a forced presentation</h3>
+            <span class="code-badge">Brought on Stage Reluctantly</span>
+          </div>
+          <ul class="points">
+            <li>Ḥaḍara means to be present (as we were present for the lesson); <b>aḥḍara</b> is to take something and bring it for presentation — implying force: bringing something on stage that doesn't want to be there.</li>
+            <li>Even the believer will be nervous that Day, not fully confident until the scales are counted. The presentation isn't voluntary — that reluctance is captured in the word.</li>
+            <li>These words are paired elsewhere: on the Day every soul finds whatever good it did presented before it (muḥḍarā, Āl ʿImrān 3:30), and they find what they did present before them (ḥāḍirā, al-Kahf 18:49).</li>
+            <li>It's as if our actions take visual form — an unfolding of the scrolls brought to life: your deeds standing before you, looking you in the face like a mirror.</li>
+            <li>The lesson pauses here, because the next ayat begin the second half of the sūrah.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="class-section" id="s-17" style="--g-color:var(--c-5); --g-tint:var(--c-5-tint);">
+      <div class="class-head">
+        <span class="idx">17</span>
+        <h2>Two Pregnancies and “His Sons”</h2>
+        <button class="collapse-toggle" data-target="s-17" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-17">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Banīh: sons only</h3>
+            <span class="code-badge">A Point Missed Earlier</span>
+          </div>
+          <ul class="points">
+            <li>In ʿAbasa, among those a person runs from, Allah says <b>banīh</b>. In classical usage banūn is specific to sons and does not include daughters.</li>
+            <li>Typically a masculine plural in Arabic includes the feminine, except certain words that are exclusively masculine — this is one.</li>
+            <li>It's used because the audience on that Day is the kāfir, and whom does he love? His sons. That love is matched by his embarrassment over daughters, which surfaces in this sūrah — a continuation.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The two pregnancies</h3>
+            <span class="code-badge">A Twisted Set of Values</span>
+          </div>
+          <ul class="points">
+            <li>The sūrah mentions two pregnancies: the ten-month pregnant she-camel and the baby girl born and buried alive.</li>
+            <li>A decent human being would value the child more — but look how despicable these kuffār have become.</li>
+            <li>Allah first mentioned things that would scare them, then things they loved most and suddenly lost love for — and the first of those wasn't even their children. When it comes to the child, he's willing to bury it; the camel is his pride, dignity and glory.</li>
+            <li>This contrast looks deep into the messed-up mentality and psyche of the kāfir.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="class-section" id="s-18" style="--g-color:var(--c-6); --g-tint:var(--c-6-tint);">
+      <div class="class-head">
+        <span class="idx">18</span>
+        <h2>The Qur'an Tackles Social Evils</h2>
+        <button class="collapse-toggle" data-target="s-18" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-18">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Speaking to that society's problems</h3>
+            <span class="code-badge">Not Only the Hereafter</span>
+          </div>
+          <ul class="points">
+            <li>The Qur'an and the early dawah of Muhammad ﷺ weren't only about what happens after the world ends, or about old generations — they addressed that society's problems.</li>
+            <li>Though this is on Judgment Day, when the criminal audience hears the buried girl being asked, they don't think about then — they think about right then and there. The Qur'an starts tackling their social evils.</li>
+            <li>An often-overlooked aspect of dawah: all the messengers pointed out their nation's evils and told them this dīn is good for them in this world too, because they are oppressing or wronging themselves by what they do.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Our “Muslim problems”</h3>
+            <span class="code-badge">Universal Problems</span>
+          </div>
+          <ul class="points">
+            <li>Many problems we consider the Muslim community's are actually American problems: youth problems, what our children are watching — problems for everybody.</li>
+            <li>If we're against ribā, this society is victimized by it; vast numbers of people have lost everything they own and live horrible lives because of it.</li>
+            <li>A decade or so ago, late-night infomercials asked for a dollar a day to feed hungry children in Somalia; now there are commercials about families in Arkansas and New York City — feed-the-children programs in America. That's what ribā has done.</li>
+            <li>Tackling an evil isn't “us versus them.” Allah speaks on behalf of a child of a mushrik family — not a Muslim problem but that society's — and addresses it for them. This is part of Islam's universal appeal.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>For people, not from people</h3>
+            <span class="code-badge">A Larger Call</span>
+          </div>
+          <ul class="points">
+            <li>When most groups make a call, it's for their own rights: we deserve this, more liberties, more respect, our voice should count — us, us.</li>
+            <li>The Qur'an's dawah is first: fix yourself — it's about you, not me.</li>
+            <li>There are no sūrahs dedicated to the oppression of the Ṣaḥābah demanding the kuffār stop — it's mentioned here and there, then the Qur'an moves on.</li>
+            <li>Among the worst atrocities, Yāsir's family were tortured and killed; the Prophet's ﷺ words were, “Have patience, family of Yāsir.” Khabbāb came complaining with the skin of his back burnt and melted off, and was told he was being hasty — people before had much worse. There's a larger call.</li>
+            <li>“You are the best nation raised for people” (Āl ʿImrān 3:110) — <b>for</b> people, not <b>from</b> them. Not “we're the best out of them”; what makes us best is concern for them — a completely different mentality.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Speaking for the oppressed</h3>
+            <span class="code-badge">Standing for Justice</span>
+          </div>
+          <ul class="points">
+            <li>Allah addresses the most vicious kuffār but speaks on behalf of the killed and the oppressed. The Qur'an even speaks of the rights of the poor (masākīn).</li>
+            <li>Those cheated in business — Sūrat al-Muṭaffifīn is coming. These are the social, economic, moral and family problems of that society; people no one spoke for.</li>
+            <li>There was no customer service department and no refunds; especially from a weaker tribe, asking for a refund could get you killed. Allah speaks on their behalf.</li>
+            <li>That's part of the power of Islam's dawah: it stands by the victims of injustice and stands for justice — “stand firm for Allah as witnesses to justice.”</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 19 -->
+    <section class="class-section" id="s-19" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">19</span>
+        <h2>From Deeds to Beliefs: Fortune-tellers</h2>
+        <button class="collapse-toggle" data-target="s-19" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-19">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Actions are rooted in beliefs</h3>
+            <span class="code-badge">The Cycle of Īmān and ʿAmal</span>
+          </div>
+          <ul class="points">
+            <li>The rest of the sūrah is a conclusion, connected by <b>fa</b>, which ties what's coming to what came before. The whole first passage concluded with one statement: every person knows very well what it has to present — that is, actions.</li>
+            <li>Now we move from the world of actions to the world of beliefs, because actions are rooted in beliefs. The Qur'an does this repeatedly: belief, then actions; then actions and belief.</li>
+            <li>There's a cycle: what you believe leads you to a certain action; that action fortifies the belief and leads you to other actions — a cycle between īmān and ʿamal.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Superstitions and the stars</h3>
+            <span class="code-badge">An Industry Then and Now</span>
+          </div>
+          <ul class="points">
+            <li>The kuffār saw certain things as bad omens — a daughter as misfortune for the family, for example — and had weird superstitious beliefs about many things, including stars.</li>
+            <li>This isn't limited to them: today there's astrology, palm reading and the like — a worldwide industry, like the world's criminal industries (drug trafficking, prostitution).</li>
+            <li>Unfortunately it's probably most potent in the Muslim world, where people visit palm readers and fortune tellers who read the stars. It's a common shirk practice — a satanic practice. Even in the US, financial executives reportedly consult palm readers.</li>
+            <li>Stars twinkle — brighter, then faded, on and off — and they thought the stars were trying to tell them something. A shooting star (meteor) was a sign of something.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Selling “classified” information</h3>
+            <span class="code-badge">The Kāhin's Business</span>
+          </div>
+          <ul class="points">
+            <li>Some, with nothing else to sell, claimed to belong to a special group with access to the heavens, finding out what the stars were saying: “It concerns your family's safety — to learn more, call this 800 number, only $19.95 an hour.”</li>
+            <li>The pitch: come to us and we'll get you classified information from a secure source — the devils (jinn) we can talk to — and deliver it to you.</li>
+            <li>People went to them with questions: Is my wife having a boy or a girl? Should we attack that tribe? Should I kill my cousin — will I get away with it?</li>
+            <li>Many narrations say they'd mumble nonsense words as if getting a telepathic connection, then: “Ah, I got it — you need to do this or that.” That was their game.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The allegation against the Prophet ﷺ</h3>
+            <span class="code-badge">A Kāhin? The Exact Opposite</span>
+          </div>
+          <ul class="points">
+            <li>One allegation was that the Messenger ﷺ was a kāhin too — a mind reader getting his material from the stars, from devils that come from the stars.</li>
+            <li>But what Muhammad ﷺ tells you asks you to question your conscience, while the kāhin was paid and mostly told you what you wanted to hear.</li>
+            <li>Is what came in this sūrah what the mushrik wants to hear? It's the exact opposite. So Allah now goes to their supposed source of knowledge — the stars.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 20 -->
+    <section class="class-section" id="s-20" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">20</span>
+        <h2>An Oath by Stars, Night &amp; Dawn</h2>
+        <button class="collapse-toggle" data-target="s-20" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-20">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verses 15–18</span>
+          <p class="ayah-ar arabic">فَلَآ أُقْسِمُ بِٱلْخُنَّسِ ﴿15﴾ ٱلْجَوَارِ ٱلْكُنَّسِ ﴿16﴾ وَٱلَّيْلِ إِذَا عَسْعَسَ ﴿17﴾ وَٱلصُّبْحِ إِذَا تَنَفَّسَ ﴿18﴾</p>
+          <p class="ayah-en">"So I swear by the retreating stars — Those that run [their courses] and disappear — And by the night as it closes in And by the dawn when it breathes" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Fa lā: not at all</h3>
+            <span class="code-badge">Be Quiet and Listen</span>
+          </div>
+          <ul class="points">
+            <li>This <b>lā</b> connects to what came before: based on all of this — not at all; don't make these assumptions. Basically: all of you, be quiet and listen to what's about to be said.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Al-Khunnas: appearing and vanishing</h3>
+            <span class="code-badge">Allah Controls Both</span>
+          </div>
+          <ul class="points">
+            <li><b>Khunnas</b> is a plural (of khānis): someone on a path who suddenly takes a turn or hides behind a bush — avoiding contact, seen, unseen, seen again.</li>
+            <li>They'd say, when a star appeared, “It's a sign for me.” By calling them khunnas, Allah says they appear but also disappear — if you think appearing is their power, Allah controls their appearing and disappearing.</li>
+            <li>When Allah swears by something there's always a conclusion (jawāb al-qasam), coming shortly. There's no “wa” between these words; it's a continuation.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Al-Jawār al-Kunnas</h3>
+            <span class="code-badge">The Shooting Star and the Deer</span>
+          </div>
+          <ul class="points">
+            <li><b>Jawār</b> comes from running — like veering off the highway: a star that goes off its place, a shooting star.</li>
+            <li><b>Kunnas</b> comes from kinās, a deer's hiding place: a deer runs through the woods and suddenly — where did it go? It has a spot in the bushes where it becomes virtually invisible.</li>
+            <li>The beautiful analogy: the shooting star has a brief moment of movement, then disappears.</li>
+            <li>These were the very things they tied superstitions to, and Allah begins by swearing by them — illustrating His control over them.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Their “source” is devils being beaten</h3>
+            <span class="code-badge">What Really Happens Up There</span>
+          </div>
+          <ul class="points">
+            <li>Commentators note they believed the jinn brought information from the stars.</li>
+            <li>But we learn that when jinn try to steal information from the heavens, stars are shot at them. What you think is the source of information is actually devils getting a beating in the sky — that's how secure that information is. The exact opposite of what you believe.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>ʿAsʿas and tanaffas</h3>
+            <span class="code-badge">Night and Morning Under His Control</span>
+          </div>
+          <ul class="points">
+            <li>Allah swears by the night as it darkens and dims your vision. <b>ʿAsʿas</b> is one of those words with opposite meanings: it's used for the night beginning in the evening and for it ending — both times of blurry vision.</li>
+            <li>At those hours you don't see the stars — so where does your information go? Allah swears by the time He controls how much of the stars you get to see.</li>
+            <li>And He swears by the morning as it takes a breath — a breath of relaxation. The night is choking on the day, and the day gets to breathe.</li>
+            <li>When the day breathes, the stars are invisible — completely gone. When stars shoot or don't, when it's daytime, you have no idea. Your information is all whim under Allah's control; what you assume you have is nothing.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 21 -->
+    <section class="class-section" id="s-21" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">21</span>
+        <h2>The Word of a Noble Messenger</h2>
+        <button class="collapse-toggle" data-target="s-21" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-21">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 19</span>
+          <p class="ayah-ar arabic">إِنَّهُۥ لَقَوْلُ رَسُولٍ كَرِيمٍ ﴿19﴾</p>
+          <p class="ayah-en">"[That] indeed, the Qur'an is a word [conveyed by] a noble messenger" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The right source of knowledge</h3>
+            <span class="code-badge">Qawl, Not Kalām</span>
+          </div>
+          <ul class="points">
+            <li>Now Allah mentions the right source: there is no doubt this is truly the word of a noble messenger. <b>Karīm</b> refers to nobility and honor; this refers to Jibrīl.</li>
+            <li>Allah didn't say kalām. Both mean speech, but <b>kalām</b> is used with Allah: “until he hears the kalām of Allah” (at-Tawbah 9:6). Kalām is what is said from the source.</li>
+            <li><b>Qawl</b> is what is uttered by the tongue. Your kalām is your own, but you can have a qawl that isn't your own — you're just saying it.</li>
+            <li>E.g. when a narrator says “the Messenger of Allah said,” it is the Messenger's kalām but the narrator's qawl — we take his word for what the Messenger said, delivered verbatim.</li>
+            <li>So these aren't Jibrīl's words; they're Allah's words, which is why kalām isn't used for Jibrīl.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Why “messenger” and why “noble”</h3>
+            <span class="code-badge">Honest, Precise Delivery</span>
+          </div>
+          <ul class="points">
+            <li>A messenger delivers a message — in words — so he will be very precise with them.</li>
+            <li>Unlike the devil the kāhin relies on — everyone already knows he's a devil, with no nobility — the first attribute you should know about this messenger is karīm. It's part of his nobility to deliver this speech in all honesty.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Three things defended</h3>
+            <span class="code-badge">Message · Delivery · Messenger</span>
+          </div>
+          <ul class="points">
+            <li>Waḥy involves three things: the revelation itself, its recipient, and the means by which it's delivered.</li>
+            <li>The previous sūrah defended the integrity of the revelation (the message). This sūrah defends the delivery, and then the Messenger ﷺ himself (“your companion is not mad”).</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 22 -->
+    <section class="class-section" id="s-22" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">22</span>
+        <h2>Mighty, Stationed, Obeyed, Trustworthy</h2>
+        <button class="collapse-toggle" data-target="s-22" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-22">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verses 20–21</span>
+          <p class="ayah-ar arabic">ذِى قُوَّةٍ عِندَ ذِى ٱلْعَرْشِ مَكِينٍ ﴿20﴾ مُّطَاعٍ ثَمَّ أَمِينٍ ﴿21﴾</p>
+          <p class="ayah-en">"[Who is] possessed of power and with the Owner of the Throne, secure [in position], Obeyed there [in the heavens] and trustworthy." — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Dhī quwwah: great might</h3>
+            <span class="code-badge">Nobody Steals From Him</span>
+          </div>
+          <ul class="points">
+            <li>Rasūl is a hyperbolized form: someone who is a professional at delivering, constantly delivering — and delivering well.</li>
+            <li>This deliverer possesses great might. The jinn's weakness was shown when stars are shot at them: no defense, they run and look for hiding places to sit and listen (“we used to sit in places to listen…”, then projectiles were thrown at them). But he is extremely mighty — nobody will try to steal anything from him.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>ʿInda dhil-ʿarsh makīn</h3>
+            <span class="code-badge">Location and Status</span>
+          </div>
+          <ul class="points">
+            <li>Where does he get it? By the Owner of the Throne. <b>ʿArsh</b> in Arabic also means a roof — building a wooden roof in olden times. Wood was an extremely expensive commodity in the desert, unlike today's concrete or stone; a roof was a valuable thing.</li>
+            <li>Arabic roots interplay with all their derivatives beautifully and picturesquely. <b>Makān</b> is to live somewhere — a house, place of stay, existence. <b>Makīn</b> is someone who lives somewhere permanently.</li>
+            <li>The root also means to give someone high status. From ancient times to now, owning a home is a symbol of status, and the higher your place — a “high-profile neighborhood” — the higher your status in dunyā.</li>
+            <li>So by the Owner of the Throne he is situated, with high status: two things — where he is, and his status.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Muṭāʿ: obeyed with pleasure</h3>
+            <span class="code-badge">A Tight-Knit Angelic Army</span>
+          </div>
+          <ul class="points">
+            <li>The root also means to volunteer, to do something of your own goodwill: “whoever volunteers good” — e.g. fasting a couple of extra days, or staying after the obligatory days of Hajj — it's good for him.</li>
+            <li>Muṭāʿ (an objective noun from this root) means he is followed lovingly: a tight-knit army of angels obeying his every command — like a soldier answering his general, “with pleasure.”</li>
+            <li>Why tell us this? When he delivers, there is a security team. In dunyā terms, when a highly classified document or technology is delivered, not just any security person takes it: high-ranking officials with access, a secured cart, layers of security staff with background checks and clearance.</li>
+            <li>That's what's being told here: highly classified revelation, from the highest source, delivered by the highest-ranked deliverer, with an army of security.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Thamma amīn</h3>
+            <span class="code-badge">Trustworthiness Above All</span>
+          </div>
+          <ul class="points">
+            <li><b>Thamma</b> has two uses: (1) a noun describing place — “over there,” by the Throne, he has a huge following; (2) placed before an adjective to empower and highlight it above all the others.</li>
+            <li>So of all the attributes mentioned, the most highlighted: especially that he is <b>trustworthy</b>.</li>
+            <li>Why most important? You can have a high-clearance, high-profile deliverer, but if he has bad intent he could sell the source, go to the wrong place, or have another agenda. After all the external security, the most important ingredient is trustworthiness.</li>
+            <li>So he delivers this message from the high heavens to Muhammad ﷺ — the most trustworthy for this job, in the most secure way.</li>
+            <li>These ayat defend the delivery — those (envoys) referred to in the previous sūrah, responsible for bringing the message down.</li>
+            <li>For your own study: Sūrat an-Najm gives explicit details of how Jibrīl came into contact with the Prophet ﷺ and how that first delivery took place — effectively a tafsīr of this part.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 23 -->
+    <section class="class-section" id="s-23" style="--g-color:var(--c-5); --g-tint:var(--c-5-tint);">
+      <div class="class-head">
+        <span class="idx">23</span>
+        <h2>Your Companion Is Not Mad</h2>
+        <button class="collapse-toggle" data-target="s-23" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-23">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verses 22–23</span>
+          <p class="ayah-ar arabic">وَمَا صَاحِبُكُم بِمَجْنُونٍ ﴿22﴾ وَلَقَدْ رَءَاهُ بِٱلْأُفُقِ ٱلْمُبِينِ ﴿23﴾</p>
+          <p class="ayah-en">"And your companion is not [at all] mad. And he has already seen Gabriel in the clear horizon." — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Allah turns to them</h3>
+            <span class="code-badge">You Still Have a Chance</span>
+          </div>
+          <ul class="points">
+            <li>Now there's a shift: Allah speaks to the kuffār directly. On Judgment Day He won't speak to them — the killer isn't questioned, the killed is.</li>
+            <li>But here Allah turns to them — a linguistic sign that even now you have a chance; He is still giving you an opportunity.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Ṣāḥibukum: your companion</h3>
+            <span class="code-badge">Close in Space and Time</span>
+          </div>
+          <ul class="points">
+            <li>Allah didn't say “Muhammad is not insane”; He said “your companion.” <b>Ṣāḥib</b> is one who accompanies you in space and in time.</li>
+            <li>He has lived in your midst — you know him, where he lives, you've been physically close; and he's been among you for a long time.</li>
+            <li>Those are the two ways to know someone: living close and spending a lot of time together. Someone at the masjid may be a completely different person at home; but a neighbor you spend much time with — you really know them.</li>
+            <li>So you know very well he's not insane, not a mind reader, not interested in petty things — you yourselves gave him the best attributes you could come up with.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Majnūn and the root j-n-n</h3>
+            <span class="code-badge">To Cover Over</span>
+          </div>
+          <ul class="points">
+            <li><b>J-n-n</b> means to cover something up — and to climb over it.</li>
+            <li><b>Jannah</b>: lush greenery covering the dirt — an overflowingly lush garden. <b>Jinn</b>: covered from our eyes. <b>Janīn</b>: the baby, covered inside the mother's womb.</li>
+            <li><b>Majnūn</b> has two implications: (1) one whose intellect and reasoning are overshadowed, covered — he can't make sense of things — insane; (2) one possessed by a jinn. They combined the two: his intellect overshadowed by a jinn's possession.</li>
+            <li>So: he is not possessed — which also implies he isn't getting his information from jinn. These words are inspired by the angel who delivers them from Allah.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>He saw him on the clear horizon</h3>
+            <span class="code-badge">A Seen Experience</span>
+          </div>
+          <ul class="points">
+            <li><b>Ufuq</b> literally means a corner — the far horizon where earth and sky meet. In its clearest part, he saw the angel Jibrīl.</li>
+            <li>His experience is described as something seen — so he is not insane; he actually saw it.</li>
+            <li>Background: this addresses people who take information from mind readers who say “I see things you can't,” or “we get information from the unseen — but you have to pay us first.”</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 24 -->
+    <section class="class-section" id="s-24" style="--g-color:var(--c-6); --g-tint:var(--c-6-tint);">
+      <div class="class-head">
+        <span class="idx">24</span>
+        <h2>Not Withholding, Not a Devil</h2>
+        <button class="collapse-toggle" data-target="s-24" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-24">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verses 24–25</span>
+          <p class="ayah-ar arabic">وَمَا هُوَ عَلَى ٱلْغَيْبِ بِضَنِينٍ ﴿24﴾ وَمَا هُوَ بِقَوْلِ شَيْطَـٰنٍ رَّجِيمٍ ﴿25﴾</p>
+          <p class="ayah-en">"And Muhammad is not a withholder of [knowledge of] the unseen. And the Qur'an is not the word of a devil, expelled [from the heavens]." — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Ḍanīn: stingy with information</h3>
+            <span class="code-badge">No Hidden Agenda</span>
+          </div>
+          <ul class="points">
+            <li>Allah shows another contrast between those pathetic mind readers and His noble Messenger ﷺ.</li>
+            <li><b>Ḍanīn</b> is close to bakhīl (miserly) — someone cheap with information: a chef who won't share a recipe, Pepsi guarding its soda formula, a financial analyst who gives you two minutes then charges $100 an hour, an accountant — people who hold back information until they get what they want.</li>
+            <li>Regarding the unseen — which was seen for him, since he saw the angel — he isn't holding it back saying, “I'll tell you something beneficial after you pay me.” He gives it away freely, with no alternative agenda.</li>
+            <li>Compare that to those you liken him to: they all want something out of you. He's not like that.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Shayṭān rajīm</h3>
+            <span class="code-badge">The Farthest Thing From It</span>
+          </div>
+          <ul class="points">
+            <li>The final conclusion: this is not at all the word of a cursed devil — the farthest thing from it.</li>
+            <li><b>Rajīm</b> comes from rajm, pelting: one so cursed and deserving of people's wrath that whenever they see him, they throw things at him.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Shayṭān: two possible roots</h3>
+            <span class="code-badge">A Word That Goes Both Ways</span>
+          </div>
+          <ul class="points">
+            <li>Scholars disagree about the origin of the word shayṭān. The speaker discussed this with a scholar he admires — the imam of a masjid in New Jersey — who noted that when a word can be interpreted from multiple roots, this may illustrate Allah's ownership of the language: as Creator of language, He picks a word that goes both ways and puts both meanings in one.</li>
+            <li>Root 1 — <b>shaṭana</b>: to be far away from the truth. On its pattern, shayṭān is the one extremely far from the truth, calling to what is farthest from it.</li>
+            <li>Root 2 — <b>shāṭa</b>: to be engulfed in flames — flames of rage; burnt up, scorched; extremely angry or frustrated.</li>
+            <li>So his humiliation before Ādam burnt him so badly that everything he does to this day results from being scorched then — as we say in English, “you're still burnt about that?”</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 25 -->
+    <section class="class-section" id="s-25" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">25</span>
+        <h2>“So Where Are You Going?”</h2>
+        <button class="collapse-toggle" data-target="s-25" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-25">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verses 26–27</span>
+          <p class="ayah-ar arabic">فَأَيْنَ تَذْهَبُونَ ﴿26﴾ إِنْ هُوَ إِلَّا ذِكْرٌ لِّلْعَـٰلَمِينَ ﴿27﴾</p>
+          <p class="ayah-en">"So where are you going? It is not except a reminder to the worlds" — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The heart of the sūrah</h3>
+            <span class="code-badge">Just One Question</span>
+          </div>
+          <ul class="points">
+            <li>To the speaker, “fa ayna tadhhabūn” is the center and heart of this whole sūrah.</li>
+            <li>In the previous two sūrahs the kuffār were asking questions — casual statements and questions about the Hour. Now Allah has just one question: after knowing all of this, where are you headed? What are you running off to?</li>
+            <li>You have two options: a world of corrupt knowledge, and the source of the most authentic, secure, noble, priceless information that will save you from ultimate destruction. Where are you headed?</li>
+            <li>“Going this way or that” recalls the previous sūrah: the one who doesn't care goes wherever he wants, feeling free of need (istaghnā).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Dhikrun lil-ʿālamīn</h3>
+            <span class="code-badge">The Message Doesn't Need You</span>
+          </div>
+          <ul class="points">
+            <li>In ʿAbasa Allah said: no, this is nothing but a powerful reminder. Now He says it's nothing but a reminder for the worlds.</li>
+            <li>That shows two things: you can walk off — others will take it; the message doesn't need you. In ʿAbasa the message was exalted above Quraysh's arrogance; now they're told: take it or not, that's your problem.</li>
+            <li>It's a reminder for all the worlds — all the nations of the world.</li>
+            <li><b>ʿĀlamīn</b> refers to creatures of intellect: human beings, jinn and angels — not mountains, trees and such. In the Qur'an it refers to nations: of humans, of jinn, of angels — primarily humans, then jinn.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 26 -->
+    <section class="class-section" id="s-26" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">26</span>
+        <h2>Standing Upright</h2>
+        <button class="collapse-toggle" data-target="s-26" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-26">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 28</span>
+          <p class="ayah-ar arabic">لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ ﴿28﴾</p>
+          <p class="ayah-en">"For whoever wills among you to take a right course." — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>For whoever wants to stand straight</h3>
+            <span class="code-badge">Yastaqīm</span>
+          </div>
+          <ul class="points">
+            <li>This ayah connects to the previous one as an explanation of it: a reminder for whoever among you has the intent — wants — to be upright, straight.</li>
+            <li><b>Yastaqīm</b> originates from <b>qāma</b>, to stand: the one who wants to stand up straight.</li>
+            <li>Beautiful imagery: when we recite this reminder, we stand up straight in ṣalāh — the ayah's language alludes to prayer.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>A path that rises</h3>
+            <span class="code-badge">Ṣirāṭ Mustaqīm Is Vertical</span>
+          </div>
+          <ul class="points">
+            <li>Istiqāmah is to stand up vertically — not lie down, but stand up.</li>
+            <li>That's why the ṣirāṭ mustaqīm isn't a path running left to right or forward and back; it's headed upward. The one walking it is elevated, moving upward toward Allah — that imagery is in al-Fātiḥah.</li>
+            <li>ʿAbasa made a similar offer: “whoever wills will remember it.” Here it's complemented in even more powerful language.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 27 -->
+    <section class="class-section" id="s-27" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">27</span>
+        <h2>Mashīʾah: Our Will and His</h2>
+        <button class="collapse-toggle" data-target="s-27" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-27">
+      <div class="class-body-inner">
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 29</span>
+          <p class="ayah-ar arabic">وَمَا تَشَآءُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ رَبُّ ٱلْعَـٰلَمِينَ ﴿29﴾</p>
+          <p class="ayah-en">"And you do not will except that Allah wills — Lord of the worlds." — Sahih International</p>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Shāʾa comes from shayʾ</h3>
+            <span class="code-badge">A Concrete Intention</span>
+          </div>
+          <ul class="points">
+            <li><b>Shāʾa</b> (to want, intend) comes from <b>shayʾ</b>: a thing, an object. Another Arabic word for intent is <b>irādah</b>. So what's the difference?</li>
+            <li>Mashīʾah is a concrete intention: plans so solid they're as concrete as a physical thing — not abstract.</li>
+            <li>Irādah can sit in your head and never manifest, without any plan to execute it: “I should become better; I plan to start praying,” but never starting. “I've made the intention to work out / study more” — ten years later, “Yeah, I still got the intention — stored pretty well.” Maybe irādah, but not mashīʾah.</li>
+            <li>Allah addresses the person who has made the concrete intention. The thought may have crossed others' minds without manifesting; those who truly want — who have mashīʾah — are the ones who'll set themselves straight and benefit from this reminder.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Except that Allah wills</h3>
+            <span class="code-badge">Our Intent Is Not the Final Word</span>
+          </div>
+          <ul class="points">
+            <li>No matter how strong we think our intention is, it isn't the be-all and end-all: what concrete intention will you make on your own, except what Allah wills for you?</li>
+            <li>One summary of the whole Qur'an: a balance between divine will and human effort.</li>
+            <li>Whose intention is mentioned first in this passage? Ours. Do your part: make the intention, make it concrete, take the first step — Allah will make the next thousand steps easy.</li>
+            <li>Think you'll do it on your own and you'll fail; think Allah will do everything for you and you'll fail. Take the first step, then put your trust in Allah.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Two imbalances</h3>
+            <span class="code-badge">Self-Reliance vs Fatalism</span>
+          </div>
+          <ul class="points">
+            <li>Without this balance you get two imbalances: one person thinks he can do everything on his own, independent.</li>
+            <li>The other does nothing and says Allah will do it for me — “whenever Allah wants, I'll become good; Allah wanted it for you so it happened, He didn't want it for me so it didn't.” No — you didn't want it, so Allah didn't want it for you.</li>
+            <li><b>Rabb al-ʿālamīn</b>: in the Qur'an the word Rabb is constantly associated with hidāyah, guidance. So what will you want that your Lord doesn't want for you? In the end, this is about guidance.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+    <!-- 28 -->
+    <section class="class-section" id="s-28" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">28</span>
+        <h2>Closing: From Thought to Action</h2>
+        <button class="collapse-toggle" data-target="s-28" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-28">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>How it begins and how it ends</h3>
+            <span class="code-badge">Divine Will on Display</span>
+          </div>
+          <ul class="points">
+            <li>The sūrah begins with some of the most enormous manifestations of divine will: by it, mountains will float casually about, the sun will be wrapped up, the stars will collapse and lose their texture, and the sky will be peeled like a camel's skin.</li>
+            <li>So what is our will compared to that — what intent will you make compared to the will of Allah? His lordship over the worlds is illustrated at the start of the sūrah.</li>
+            <li>Another beautiful comparison: the beginning describes what will happen to this world; the end, after you've heard it all, is a simple question — where are you headed? What's your conclusion?</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Islam demands a response</h3>
+            <span class="code-badge">Thought → Action</span>
+          </div>
+          <ul class="points">
+            <li>Islam doesn't want us living in a world of abstract ideas, hearing interesting philosophical concepts but never implementing them.</li>
+            <li>If you find a truth in something, you don't just say “oh, that's interesting” and walk away. Where are you going? It's supposed to demand change from you.</li>
+            <li>So it necessarily calls people from thought to action — the other balance, alongside divine will and human effort: the balance between thought and action.</li>
+            <li>The beginning of the sūrah is thought; its conclusion is action.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<div id="quickPanel">
+  <div class="qp-head">Jump to Section</div>
+  <ul id="qpList">
+    <li data-target="s-01"><a href="#s-01" style="--qc:var(--c-1)"><span class="qp-idx">01</span>Connecting to the Previous Sūrahs</a><span class="qp-toggle" data-target="s-01"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-02"><a href="#s-02" style="--qc:var(--c-2)"><span class="qp-idx">02</span>“Idhā”: When — and Certain</a><span class="qp-toggle" data-target="s-02"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-03"><a href="#s-03" style="--qc:var(--c-3)"><span class="qp-idx">03</span>Noun First: A Raised Voice</a><span class="qp-toggle" data-target="s-03"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-04"><a href="#s-04" style="--qc:var(--c-4)"><span class="qp-idx">04</span>The Passive: Speech Over Speaker</a><span class="qp-toggle" data-target="s-04"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-05"><a href="#s-05" style="--qc:var(--c-5)"><span class="qp-idx">05</span>The Sun Wrapped Up</a><span class="qp-toggle" data-target="s-05"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-06"><a href="#s-06" style="--qc:var(--c-6)"><span class="qp-idx">06</span>The Stars Dull and Fall</a><span class="qp-toggle" data-target="s-06"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-07"><a href="#s-07" style="--qc:var(--c-1)"><span class="qp-idx">07</span>Mountains Set in Motion</a><span class="qp-toggle" data-target="s-07"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-08"><a href="#s-08" style="--qc:var(--c-2)"><span class="qp-idx">08</span>The Neglected She-Camels</a><span class="qp-toggle" data-target="s-08"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-09"><a href="#s-09" style="--qc:var(--c-3)"><span class="qp-idx">09</span>Wild Beasts Herded Together</a><span class="qp-toggle" data-target="s-09"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-10"><a href="#s-10" style="--qc:var(--c-4)"><span class="qp-idx">10</span>Oceans Set Ablaze</a><span class="qp-toggle" data-target="s-10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-11"><a href="#s-11" style="--qc:var(--c-5)"><span class="qp-idx">11</span>Souls Paired</a><span class="qp-toggle" data-target="s-11"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-12"><a href="#s-12" style="--qc:var(--c-6)"><span class="qp-idx">12</span>The Buried Girl Is Asked</a><span class="qp-toggle" data-target="s-12"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-13"><a href="#s-13" style="--qc:var(--c-1)"><span class="qp-idx">13</span>Scrolls Spread Open</a><span class="qp-toggle" data-target="s-13"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-14"><a href="#s-14" style="--qc:var(--c-2)"><span class="qp-idx">14</span>Sky Stripped, Hellfire Towering</a><span class="qp-toggle" data-target="s-14"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-15"><a href="#s-15" style="--qc:var(--c-3)"><span class="qp-idx">15</span>Paradise Brought Near</a><span class="qp-toggle" data-target="s-15"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-16"><a href="#s-16" style="--qc:var(--c-4)"><span class="qp-idx">16</span>Every Soul Knows What It Brought</a><span class="qp-toggle" data-target="s-16"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-17"><a href="#s-17" style="--qc:var(--c-5)"><span class="qp-idx">17</span>Two Pregnancies and “His Sons”</a><span class="qp-toggle" data-target="s-17"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-18"><a href="#s-18" style="--qc:var(--c-6)"><span class="qp-idx">18</span>The Qur'an Tackles Social Evils</a><span class="qp-toggle" data-target="s-18"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-19"><a href="#s-19" style="--qc:var(--c-1)"><span class="qp-idx">19</span>From Deeds to Beliefs: Fortune-tellers</a><span class="qp-toggle" data-target="s-19"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-20"><a href="#s-20" style="--qc:var(--c-2)"><span class="qp-idx">20</span>An Oath by Stars, Night &amp; Dawn</a><span class="qp-toggle" data-target="s-20"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-21"><a href="#s-21" style="--qc:var(--c-3)"><span class="qp-idx">21</span>The Word of a Noble Messenger</a><span class="qp-toggle" data-target="s-21"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-22"><a href="#s-22" style="--qc:var(--c-4)"><span class="qp-idx">22</span>Mighty, Stationed, Obeyed, Trustworthy</a><span class="qp-toggle" data-target="s-22"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-23"><a href="#s-23" style="--qc:var(--c-5)"><span class="qp-idx">23</span>Your Companion Is Not Mad</a><span class="qp-toggle" data-target="s-23"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-24"><a href="#s-24" style="--qc:var(--c-6)"><span class="qp-idx">24</span>Not Withholding, Not a Devil</a><span class="qp-toggle" data-target="s-24"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-25"><a href="#s-25" style="--qc:var(--c-1)"><span class="qp-idx">25</span>“So Where Are You Going?”</a><span class="qp-toggle" data-target="s-25"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-26"><a href="#s-26" style="--qc:var(--c-2)"><span class="qp-idx">26</span>Standing Upright</a><span class="qp-toggle" data-target="s-26"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-27"><a href="#s-27" style="--qc:var(--c-3)"><span class="qp-idx">27</span>Mashīʾah: Our Will and His</a><span class="qp-toggle" data-target="s-27"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-28"><a href="#s-28" style="--qc:var(--c-4)"><span class="qp-idx">28</span>Closing: From Thought to Action</a><span class="qp-toggle" data-target="s-28"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+  </ul>
+</div>
+
+<button id="quickFab" aria-label="Open quick navigation" aria-expanded="false">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+<script>
+  const heroHeader = document.querySelector('header.hero');
+  function syncHeaderHeight(){
+    const refBar = document.querySelector('.ref-bar');
+    document.documentElement.style.setProperty('--header-h', (heroHeader.offsetHeight + refBar.offsetHeight) + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+
+  const progress = document.getElementById('progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+    document.getElementById('toTop').classList.toggle('show', h.scrollTop > 700);
+  }
+  document.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  document.getElementById('toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  const tocToggle = document.getElementById('tocToggle');
+  const tocPanelOuter = document.getElementById('tocPanelOuter');
+  function closeToc(){
+    if(!tocPanelOuter) return;
+    tocPanelOuter.classList.remove('open');
+    if(tocToggle) tocToggle.setAttribute('aria-expanded', 'false');
+  }
+  if(tocToggle && tocPanelOuter){
+    tocToggle.addEventListener('click', () => {
+      const isOpen = tocPanelOuter.classList.toggle('open');
+      tocToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  const navLinks = document.querySelectorAll('nav.sidebar li a');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  document.querySelectorAll('main section.class-section').forEach(el => { if(el.id) sectionObserver.observe(el); });
+
+  const quickFab = document.getElementById('quickFab');
+  const quickPanel = document.getElementById('quickPanel');
+  function openQuickPanel(){ quickPanel.classList.add('open'); quickFab.classList.add('open'); quickFab.setAttribute('aria-expanded','true'); }
+  function closeQuickPanel(){ quickPanel.classList.remove('open'); quickFab.classList.remove('open'); quickFab.setAttribute('aria-expanded','false'); }
+  quickFab.addEventListener('click', () => { quickPanel.classList.contains('open') ? closeQuickPanel() : openQuickPanel(); });
+  document.addEventListener('click', (e) => {
+    if(quickPanel.classList.contains('open') && !quickPanel.contains(e.target) && !quickFab.contains(e.target)){ closeQuickPanel(); }
+  });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeQuickPanel(); });
+  quickPanel.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => closeQuickPanel()); });
+
+  const ALL_SECTION_IDS = ['s-01','s-02','s-03','s-04','s-05','s-06','s-07','s-08','s-09','s-10','s-11','s-12','s-13','s-14','s-15','s-16','s-17','s-18','s-19','s-20','s-21','s-22','s-23','s-24','s-25','s-26','s-27','s-28'];
+
+  function setCollapsed(id, collapsed){
+    const body = document.getElementById('body-' + id);
+    const btn = document.querySelector('.collapse-toggle[data-target="' + id + '"]');
+    const qpItem = document.querySelector('#qpList li[data-target="' + id + '"]');
+    if(body) body.classList.toggle('collapsed', collapsed);
+    if(btn) btn.setAttribute('aria-expanded', String(!collapsed));
+    if(qpItem) qpItem.classList.toggle('is-collapsed', collapsed);
+  }
+  function isCollapsed(id){
+    const body = document.getElementById('body-' + id);
+    return body ? body.classList.contains('collapsed') : false;
+  }
+  function toggleCollapsed(id){ setCollapsed(id, !isCollapsed(id)); }
+
+  document.querySelectorAll('.collapse-toggle').forEach(btn => {
+    btn.addEventListener('click', () => toggleCollapsed(btn.dataset.target));
+  });
+  document.querySelectorAll('#qpList li').forEach(item => {
+    const id = item.dataset.target;
+    item.querySelector('.qp-toggle').addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); toggleCollapsed(id); });
+  });
+
+  document.getElementById('expandAll').addEventListener('click', () => ALL_SECTION_IDS.forEach(id => setCollapsed(id, false)));
+  document.getElementById('collapseAll').addEventListener('click', () => ALL_SECTION_IDS.forEach(id => setCollapsed(id, true)));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href').slice(1);
+      if(!href) return;
+      const target = document.getElementById(href);
+      if(!target) return;
+      if(target.classList.contains('class-section')){ setCollapsed(href, false); }
+      if(a.closest('nav.sidebar')){ closeToc(); }
+    });
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    navLinks.forEach(a => {
+      const key = (a.dataset.key || a.textContent).toLowerCase();
+      const match = q === '' || key.includes(q);
+      a.dataset.hidden = match ? '0' : '1';
+      const section = document.querySelector(a.getAttribute('href'));
+      if(section){ section.style.display = match ? '' : 'none'; }
+    });
+  });
+
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
