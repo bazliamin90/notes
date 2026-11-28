@@ -57,6 +57,14 @@
       ]
     },
     {
+      section: "087. ʿAl-Aʿlā",
+      items: [
+        { href: "surah-al-ala-1.html", page: "ala1", color: "var(--c-3)", title: "\"Glorify the Name of Your Lord, the Most High\"", sub: "Sūrah ʿAl-Aʿlā, Āyāt 1–3 (Part 1) · Tim Humble" },
+        { href: "surah-al-ala-2.html", page: "ala2", color: "var(--c-6)", title: "\"Glorify the Name of Your Lord, the Most High\"", sub: "Sūrah ʿAl-Aʿlā, Āyāt 1–7 (Part 2) · Muhammad Tim Humble" },
+        { href: "surah-al-ala-3.html", page: "ala3", color: "var(--c-1)", title: "\"We Will Ease You Toward Ease\"", sub: "Sūrah ʿAl-Aʿlā, Āyāt 8–19 (Part 3) · Muhammad Tim Humble" }
+      ]
+    },
+    {
       section: "114. An-Nās",
       items: [
         { href: "surah-an-naas.html", page: "annaas", color: "var(--c-5)", title: "Say, I Seek Refuge", sub: "Sūrah An-Nās · Nouman Ali Khan" }

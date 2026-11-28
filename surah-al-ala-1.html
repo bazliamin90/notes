@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"Glorify the Name of Your Lord, the Most High" — Surah Al-A'la (Part 1) | Study Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --paper:#fbfbfd;
+    --ink:#14151a;
+    --ink-soft:#5a5d6b;
+    --line:#e7e7ee;
+    --line-soft:#f0f0f5;
+
+    --c-1:#7c3aed;  --c-1-tint:#f4edff;   /* violet */
+    --c-2:#0284c7;  --c-2-tint:#e8f6ff;   /* ocean */
+    --c-3:#ea580c;  --c-3-tint:#fff1e8;   /* coral */
+    --c-4:#db2777;  --c-4-tint:#ffe9f4;   /* magenta */
+    --c-5:#059669;  --c-5-tint:#e6faf2;   /* emerald */
+    --c-6:#0f766e;  --c-6-tint:#e6f8f6;   /* teal */
+
+    --accent: var(--c-1);
+    --accent-tint: var(--c-1-tint);
+
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(20,21,26,.04), 0 12px 32px -16px rgba(20,21,26,.14);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background: var(--accent); color:#fff; }
+
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; margin:0; letter-spacing:-.01em; }
+  code, .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; }
+  p{ margin:0; }
+  .arabic{ font-family:'Amiri', serif; direction:rtl; }
+
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background: linear-gradient(90deg, var(--c-1), var(--c-2), var(--c-3), var(--c-4), var(--c-5), var(--c-6));
+    z-index:100; transition: width .1s linear;
+  }
+
+  .ref-bar{
+    background:var(--ink); color:#fff;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    padding:9px 8vw; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .ref-bar .ref-label{ color:rgba(255,255,255,.55); text-transform:uppercase; letter-spacing:.08em; font-size:10.5px; }
+  .ref-bar .ref-txt{ opacity:.85; }
+
+  header.hero{
+    padding: 6px 8vw;
+    min-height:46px;
+    display:flex; align-items:center; gap:10px;
+    position:sticky; top:0; z-index:80;
+    border-bottom:1px solid var(--line);
+    background-color:#fff;
+    background-image:
+      radial-gradient(700px 340px at 8% -10%, var(--c-1-tint), transparent 60%),
+      radial-gradient(600px 300px at 95% 0%, var(--c-3-tint), transparent 55%);
+  }
+
+  /* ---------- burger navigation ---------- */
+  .burger-wrap{ position:relative; display:flex; align-items:center; }
+  .burger-btn{
+    width:34px; height:34px; border-radius:10px; border:1.3px solid var(--line);
+    background:var(--paper); color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .burger-btn:hover{ border-color: var(--c-1); }
+  .burger-btn.open{ background: var(--c-1); border-color: var(--c-1); color:#fff; }
+  .burger-btn svg{ transition: opacity .15s ease; }
+  .burger-menu{
+    position:absolute; top:calc(100% + 10px); left:0; width:320px;
+    background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+    padding:8px; opacity:0; transform: translateY(-6px); pointer-events:none;
+    transition: opacity .2s ease, transform .2s ease; z-index:120;
+    display:flex; flex-direction:column;
+  }
+  .burger-menu.open{ opacity:1; transform: translateY(0); pointer-events:auto; }
+  .burger-menu-home{
+    display:flex; align-items:center; gap:10px; padding:10px 10px; margin:2px 2px 8px;
+    border-radius:10px; border-bottom:1px solid var(--line-soft);
+    text-decoration:none; color:var(--ink); font-size:13.5px; font-weight:500;
+    transition: background .15s ease;
+  }
+  .burger-menu-home svg{ flex:none; color:var(--ink-soft); }
+  .burger-menu-home:hover{ background: var(--paper); }
+  .burger-menu-home.is-current{ background: var(--accent-tint); cursor:default; }
+  .burger-menu-home.is-current .bm-title{ color: var(--accent); font-weight:700; }
+  .burger-menu-search{
+    display:flex; align-items:center; gap:8px;
+    border:1.5px solid var(--line); border-radius:10px; padding:8px 10px; margin:2px 2px 8px;
+    background:var(--paper); flex:none;
+  }
+  .burger-menu-search svg{ flex:none; opacity:.5; color:var(--ink-soft); }
+  .burger-menu-search input{
+    border:none; outline:none; background:transparent; font-family:'IBM Plex Sans',sans-serif;
+    font-size:13px; width:100%; color:var(--ink);
+  }
+  .burger-menu-list{ max-height:340px; overflow-y:auto; overscroll-behavior:contain; }
+  .burger-menu-list::-webkit-scrollbar{ width:6px; }
+  .burger-menu-list::-webkit-scrollbar-thumb{ background:var(--line); border-radius:10px; }
+  .burger-menu-group + .burger-menu-group{ margin-top:4px; }
+  .burger-menu-label{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-soft); padding:8px 10px 4px;
+  }
+  .burger-menu-empty{
+    display:none; padding:18px 10px; text-align:center; font-size:12.5px; color:var(--ink-soft);
+  }
+  .burger-menu-item{
+    display:flex; align-items:center; gap:10px; padding:10px 10px; border-radius:10px;
+    text-decoration:none; color:var(--ink); font-size:13.5px; font-weight:500;
+    transition: background .15s ease;
+  }
+  .burger-menu-item span.bm-title{ display:block; }
+  .burger-menu-item span.bm-sub{ display:block; font-size:11.5px; color:var(--ink-soft); font-weight:400; margin-top:1px; }
+  .burger-menu-item:hover{ background: var(--paper); }
+  .burger-menu-item.is-current{ background: var(--accent-tint); cursor:default; }
+  .burger-menu-item.is-current span.bm-title{ color: var(--accent); font-weight:700; }
+  .burger-menu-dot{ width:9px; height:9px; border-radius:3px; flex:none; margin-top:3px; }
+
+  .page-title{ padding: 30px 8vw 6px; }
+  .page-title .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:10px; display:block;
+  }
+  .page-title h1{
+    font-size: clamp(26px, 5vw, 46px);
+    line-height:1.12;
+    font-weight:700;
+  }
+  .page-title h1 .accent-word{
+    background: linear-gradient(100deg, var(--c-1), var(--c-4) 55%, var(--c-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .page-title .sub{
+    margin-top:14px; max-width:66ch; color:var(--ink-soft); font-size:15px; line-height:1.6;
+  }
+  .page-title .tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .page-title .tag{
+    font-size:12.5px; padding:6px 12px; border-radius:100px; border:1.3px solid var(--line);
+    color:var(--ink-soft); font-weight:500; background:var(--paper);
+  }
+
+  .layout{
+    max-width:1400px; margin:0 auto;
+  }
+  .toc-wrap{
+    border-bottom:1px solid var(--line);
+    padding: 0 8vw;
+  }
+  .toc-toggle{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:none; border:none; cursor:pointer; padding:16px 0;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14.5px; color:var(--ink);
+  }
+  .toc-toggle:hover{ color:var(--c-1); }
+  .toc-toggle-left{ display:flex; align-items:center; gap:10px; }
+  .toc-toggle-left svg{ color:var(--ink-soft); flex:none; }
+  .toc-count{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); font-weight:500;
+    background:var(--paper); border:1px solid var(--line); padding:2px 8px; border-radius:100px;
+  }
+  .toc-chevron{ transition: transform .3s ease; color:var(--ink-soft); flex:none; }
+  .toc-toggle[aria-expanded="true"] .toc-chevron{ transform: rotate(180deg); }
+  .toc-panel-outer{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .toc-panel-outer.open{ grid-template-rows: 1fr; }
+  .toc-panel-inner{ overflow:hidden; min-height:0; }
+
+  nav.sidebar{ display:block; padding: 4px 0 22px; }
+
+  .search-box{
+    display:flex; align-items:center; gap:8px;
+    border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:18px;
+    background:var(--paper);
+  }
+  .search-box input{
+    border:none; outline:none; background:transparent; font-family:'IBM Plex Sans',sans-serif;
+    font-size:13.5px; width:100%; color:var(--ink);
+  }
+  .search-box svg{ flex:none; opacity:.5; }
+
+  .nav-actions{ display:flex; gap:8px; margin-bottom:18px; }
+  .nav-actions button{
+    flex:1; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.04em;
+    border:1.3px solid var(--line); background:#fff; color:var(--ink-soft);
+    padding:7px 8px; border-radius:9px; cursor:pointer; transition:.15s ease;
+  }
+  .nav-actions button:hover{ border-color:var(--ink); color:var(--ink); }
+
+  .nav-group-label{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-soft); margin: 18px 0 6px 2px;
+  }
+  .nav-group-label:first-of-type{ margin-top:0; }
+
+  nav.sidebar ul{ list-style:none; margin:0; padding:0; border-left:2px solid var(--line-soft); }
+  nav.sidebar li a{
+    display:flex; align-items:center; gap:9px;
+    text-decoration:none; font-size:13.5px; color:var(--ink-soft);
+    padding:7px 0 7px 14px; border-left:2px solid transparent; margin-left:-2px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  nav.sidebar li a .sw{ width:8px; height:8px; border-radius:3px; flex:none; background:var(--g-color); }
+  nav.sidebar li a:hover{ color:var(--ink); }
+  nav.sidebar li a.active{ color:var(--g-color); border-left-color: var(--g-color); font-weight:600; }
+  nav.sidebar li a[data-hidden="1"]{ display:none; }
+
+  main{ min-width:0; padding: 0 8vw 140px; }
+
+  section.class-section{ padding-top:56px; scroll-margin-top: 24px; }
+  section.class-section:first-child{ padding-top:44px; }
+
+  .class-head{
+    display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+    padding-bottom:14px; margin-bottom:22px; border-bottom:3px solid var(--g-color);
+    position:relative;
+  }
+  .class-head .idx{
+    font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:700; color:#fff;
+    background:var(--g-color); padding:5px 10px; border-radius:8px;
+  }
+  .class-head h2{ font-size: clamp(20px,2.4vw,28px); color:var(--ink); }
+  .collapse-toggle{
+    margin-left:auto; width:34px; height:34px; border-radius:9px; border:1.5px solid var(--line);
+    background:#fff; color:var(--g-color); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition: transform .3s ease, background .15s ease, border-color .15s ease;
+  }
+  .collapse-toggle:hover{ background: var(--g-tint); border-color: var(--g-color); }
+  .collapse-toggle svg{ transition: transform .3s ease; }
+  .collapse-toggle[aria-expanded="false"] svg{ transform: rotate(-90deg); }
+
+  .class-body-outer{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .38s ease; }
+  .class-body-outer.collapsed{ grid-template-rows: 0fr; }
+  .class-body-outer:not(.collapsed){ grid-template-rows: 1fr; }
+  .class-body-inner{ overflow:hidden; min-height:0; opacity:0; transition: opacity .25s ease .1s; }
+  .class-body-outer.collapsed .class-body-inner{ opacity:0; transition: opacity .18s ease; }
+  .class-body-outer:not(.collapsed) .class-body-inner{ opacity:1; }
+
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius: var(--radius);
+    padding: 28px 30px; margin-bottom: 22px; position:relative; overflow:hidden;
+    border-left: 5px solid var(--g-color);
+  }
+  .card .card-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .card h3{ font-size:19px; font-weight:600; color:var(--ink); }
+  .card h3 .alt{ font-weight:400; color:var(--ink-soft); font-size:14px; display:block; margin-top:3px;}
+  .code-badge{
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:12px; color:#fff;
+    background: var(--g-color); padding:6px 12px; border-radius:8px; white-space:nowrap;
+  }
+
+  ul.points{ list-style:none; margin:0; padding:0; }
+  ul.points > li{
+    position:relative; padding: 10px 0 10px 34px; font-size:14.8px; line-height:1.65; color:#2b2d36;
+    border-top:1px solid var(--line-soft);
+  }
+  ul.points > li:first-child{ border-top:none; }
+  ul.points > li::before{
+    content:"—";
+    position:absolute; left:0; top:10px; width:22px; height:22px; border-radius:7px;
+    background: var(--g-tint); color:var(--g-color); font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  ul.points > li b, ul.points > li strong{ color:var(--g-color); }
+  ul.points ul{ list-style:none; margin:8px 0 0; padding:0; }
+  ul.points ul li{
+    position:relative; padding:6px 0 6px 22px; font-size:14px; color:var(--ink-soft); border-top:none;
+  }
+  ul.points ul li::before{
+    content:"·"; position:absolute; left:0; top:4px; width:14px; height:14px; border-radius:0;
+    background:none; color:var(--g-color); font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+
+  .ayah-block{
+    margin: 6px 0 18px; padding:20px 22px; border-radius:14px; background:var(--paper);
+    border:1px solid var(--line);
+  }
+  .ayah-block .ayah-ref{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--g-color); font-weight:700; margin-bottom:10px; display:block;
+  }
+  .ayah-block .ayah-ar{
+    font-size:24px; line-height:2; color:var(--ink); text-align:right; margin-bottom:12px;
+  }
+  .ayah-block .ayah-en{
+    font-size:14.5px; line-height:1.6; color:var(--ink-soft); font-style:italic;
+  }
+
+  .quote{
+    margin-top:16px; padding:16px 18px; border-radius:12px; background:var(--g-tint);
+    font-family:'Space Grotesk', sans-serif; font-size:16px; line-height:1.55; color:#20222a;
+    border-left:3px solid var(--g-color);
+  }
+  .quote footer{
+    margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.04em;
+    text-transform:uppercase; color:var(--ink-soft); font-style:normal;
+  }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .pill-row .pill{
+    font-size:12.5px; padding:6px 12px; border-radius:100px; background:#fff; border:1.3px solid var(--g-color);
+    color:var(--g-color); font-weight:600;
+  }
+
+  .lesson-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:6px; }
+  @media (max-width:640px){ .lesson-grid{ grid-template-columns:1fr; } }
+  .lesson-card{
+    border-radius:var(--radius); padding:22px 22px; border:1.3px solid var(--line);
+  }
+  .lesson-card .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .lesson-card h4{ margin-top:8px; font-size:17px; }
+  .lesson-card p{ margin-top:10px; font-size:14px; line-height:1.6; color:#2b2d36; }
+
+  .num-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px; }
+  @media (max-width:760px){ .num-grid{ grid-template-columns:1fr; } }
+  .num-card{
+    border-radius:14px; padding:18px 20px; border:1.3px solid var(--line); background:var(--paper);
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .num-card .num-badge{
+    flex:none; width:30px; height:30px; border-radius:9px; background:var(--g-color); color:#fff;
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .num-card p{ font-size:14px; line-height:1.6; color:#2b2d36; }
+
+  #toTop{
+    position:fixed; right:26px; bottom:26px; width:46px; height:46px; border-radius:50%;
+    background:var(--ink); color:#fff; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.22); opacity:0; pointer-events:none; transition: opacity .25s ease, transform .2s ease;
+    z-index:90;
+  }
+  #toTop.show{ opacity:1; pointer-events:auto; }
+  #toTop:hover{ transform: translateY(-3px); }
+
+  #quickFab{
+    position:fixed; left:26px; bottom:26px; width:52px; height:52px; border-radius:16px;
+    background: linear-gradient(135deg, var(--c-1), var(--c-4)); color:#fff; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; z-index:95;
+    box-shadow:0 10px 28px -6px rgba(124,58,237,.5);
+    transition: transform .2s ease, border-radius .2s ease;
+  }
+  #quickFab:hover{ transform: translateY(-3px) scale(1.03); }
+  #quickFab.open{ border-radius:50%; }
+  #quickFab svg{ transition: transform .3s ease; }
+  #quickFab.open svg{ transform: rotate(45deg); }
+
+  #quickPanel{
+    position:fixed; left:26px; bottom:90px; width:280px; max-height:60vh; overflow-y:auto;
+    background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+    z-index:94; padding:14px; opacity:0; transform: translateY(10px) scale(.97); pointer-events:none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  #quickPanel.open{ opacity:1; transform: translateY(0) scale(1); pointer-events:auto; }
+  #quickPanel .qp-head{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--ink-soft); padding:4px 8px 10px;
+  }
+  #qpList{ list-style:none; margin:0; padding:0; }
+  #qpList li{
+    display:flex; align-items:center; gap:8px; border-radius:10px; padding:2px;
+  }
+  #qpList li a{
+    flex:1; display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink);
+    font-size:13px; padding:8px; border-radius:10px; transition:background .15s ease;
+  }
+  #qpList li a:hover{ background:var(--paper); }
+  .qp-idx{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:700; color:#fff;
+    background: var(--qc, var(--c-1)); padding:2px 6px; border-radius:6px;
+  }
+  .qp-toggle{ padding:8px; cursor:pointer; color:var(--ink-soft); opacity:.6; }
+  .qp-toggle:hover{ opacity:1; }
+  #qpList li.is-collapsed .qp-toggle svg{ transform: rotate(-90deg); }
+  #qpList li .qp-toggle svg{ transition: transform .3s ease; }
+
+  #empty-state{ display:none; padding:60px 0; text-align:center; color:var(--ink-soft); }
+  #empty-state.show{ display:block; }
+
+  footer.page-footer{
+    padding:30px 8vw 60px; color:var(--ink-soft); font-size:12.5px; font-family:'IBM Plex Mono',monospace;
+    border-top:1px solid var(--line); margin-top:30px;
+  }
+
+  @media (max-width: 980px){
+    main{ padding: 0 6vw 120px; }
+    .ayah-block .ayah-ar{ font-size:20px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; transition-duration:.001s !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body data-page="ala1">
+
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="burger-wrap">
+    <button id="navBurger" class="burger-btn" aria-haspopup="true" aria-expanded="false" aria-label="Open navigation menu">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div id="navMenu" class="burger-menu"></div>
+  </div>
+</header>
+
+<div class="ref-bar">
+  <span class="ref-label">Source</span>
+  <a href="https://www.youtube.com/live/pKsr-jUkF8M" target="_blank" rel="noopener" class="ref-txt" style="text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:1px;">Tim Humble</a>
+</div>
+
+<div class="page-title" id="top">
+  <span class="eyebrow">Tafsīr Notes · Sūrat al-Aʿlā · Part One</span>
+  <h1>"Glorify the Name of Your Lord, the <span class="accent-word">Most High</span>" [Āyāt 1–3]</h1>
+  <div class="sub">Opening a new sūrah — and reaching halfway through Juz ʿAmma. How we know it is Makkī, its place in ʿIshā’, Eid and Witr, the meanings of tasbīḥ, Rabb and al-Aʿlā, creation and proportion, the levels of guidance, and a foundational lesson on qadar: rely completely on Allah, and work hard.</div>
+  <div class="tag-row">
+    <span class="tag">Āyāt 1–3</span>
+    <span class="tag">Makkī vs Madanī</span>
+    <span class="tag">Tasbīḥ &amp; Tanzīh</span>
+    <span class="tag">Al-Aʿlā</span>
+    <span class="tag">Hidāyah</span>
+    <span class="tag">Qadar</span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <div class="toc-wrap">
+    <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocPanelOuter">
+      <span class="toc-toggle-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Table of Contents</span>
+        <span class="toc-count">25 sections</span>
+      </span>
+      <svg class="toc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="toc-panel-outer" id="tocPanelOuter">
+      <div class="toc-panel-inner">
+        <nav class="sidebar">
+    <div class="search-box">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="Search sections…">
+    </div>
+    <div class="nav-actions">
+      <button id="expandAll">Expand all</button>
+      <button id="collapseAll">Collapse all</button>
+    </div>
+
+    <div class="nav-group-label">Opening &amp; Classification</div>
+    <ul>
+      <li><a href="#s-01" data-key="announcement break january juz amma halfway tabarak goal" style="--g-color:var(--c-1)"><span class="sw"></span>Class Notices &amp; a Milestone</a></li>
+      <li><a href="#s-02" data-key="makki madani makkiyah ibn kathir bukhari bara azib musab ibn umm maktum qara hafiztu" style="--g-color:var(--c-2)"><span class="sw"></span>Makkī or Madanī? The Right Way</a></li>
+      <li><a href="#s-03" data-key="wrong way tazakka zakah madani balad hillun fath makkah ruling later jihad" style="--g-color:var(--c-3)"><span class="sw"></span>The Wrong Way: Judging by Content</a></li>
+      <li><a href="#s-04" data-key="tartib suwar order revelation iqra muddaththir authentic" style="--g-color:var(--c-4)"><span class="sw"></span>The Order of Revelation</a></li>
+    </ul>
+    <div class="nav-group-label">The Sūrah in the Sunnah</div>
+    <ul>
+      <li><a href="#s-05" data-key="muadh isha fattan length prayer imam camels munafiq shams layl page" style="--g-color:var(--c-5)"><span class="sw"></span>Muʿādh and the Length of ʿIshā’</a></li>
+      <li><a href="#s-06" data-key="eid jumuah ghashiyah qaf muslim imam crowd park musalla" style="--g-color:var(--c-6)"><span class="sw"></span>Recited at Eid &amp; Jumuʿah</a></li>
+      <li><a href="#s-07" data-key="witr kafirun ikhlas muawwidhatayn ubayy ibn abbas aisha tashahhud maghrib three" style="--g-color:var(--c-1)"><span class="sw"></span>Recited in Witr</a></li>
+      <li><a href="#s-08" data-key="names surah sabbih al-ala ikhlas allahul wahid samad" style="--g-color:var(--c-2)"><span class="sw"></span>The Names of the Sūrah</a></li>
+    </ul>
+    <div class="nav-group-label">Āyah 1 — Sabbiḥisma Rabbikal Aʿlā</div>
+    <ul>
+      <li><a href="#s-09" data-key="sabbih subhanallah tanzih perfect imperfection asma husna son angels uzair oppress" style="--g-color:var(--c-3)"><span class="sw"></span>Sabbiḥ: Declaring Allah Perfect</a></li>
+      <li><a href="#s-10" data-key="adhkar general specific ruku sujud subhana rabbiyal ala azim haqqah kalimatan khafifatan bukhari" style="--g-color:var(--c-4)"><span class="sw"></span>General &amp; Specific Adhkār</a></li>
+      <li><a href="#s-11" data-key="rabb sayyid malik muta rububiyyah actions murabbi tarbiyah general specific sadi prophets dua" style="--g-color:var(--c-5)"><span class="sw"></span>Rabb: Lord, Owner, Nurturer</a></li>
+      <li><a href="#s-12" data-key="ala uluw three meanings above heavens status subjugation slave girl where is allah directions ahlus sunnah" style="--g-color:var(--c-6)"><span class="sw"></span>Al-Aʿlā: The Three Meanings</a></li>
+      <li><a href="#s-13" data-key="negation affirmation perfect ism jins all names praise la uhsi thana" style="--g-color:var(--c-1)"><span class="sw"></span>Tasbīḥ: Negation and Affirmation</a></li>
+      <li><a href="#s-14" data-key="next lesson ba bismi sabbih isma hearing ayah respond subhana inside outside salah" style="--g-color:var(--c-2)"><span class="sw"></span>Questions Saved for Next Lesson</a></li>
+    </ul>
+    <div class="nav-group-label">Āyāt 2–3 — Creation, Decree &amp; Guidance</div>
+    <ul>
+      <li><a href="#s-15" data-key="khalaqa fasawwa proportioned best forms ibn kathir translation form suits" style="--g-color:var(--c-3)"><span class="sw"></span>Created, Then Proportioned</a></li>
+      <li><a href="#s-16" data-key="changing creation cosmetic surgery shaytan medicine tooth limb burn restore" style="--g-color:var(--c-4)"><span class="sw"></span>Changing the Creation of Allah</a></li>
+      <li><a href="#s-17" data-key="fa taqib khalq general stages khaliq bari musawwir design nothing shape" style="--g-color:var(--c-5)"><span class="sw"></span>Khalq vs. Taswiyah</a></li>
+      <li><a href="#s-18" data-key="qaddara qadar decree measure mujahid shaqawa saada wretchedness happiness" style="--g-color:var(--c-6)"><span class="sw"></span>Qaddara: Decree and Measure</a></li>
+      <li><a href="#s-19" data-key="hidayah ammah khassah akhass instinct animals iman tawfiq sunnah sahabah nur ala nur molar" style="--g-color:var(--c-1)"><span class="sw"></span>The Levels of Hidāyah</a></li>
+    </ul>
+    <div class="nav-group-label">Understanding Qadar</div>
+    <ul>
+      <li><a href="#s-20" data-key="qadar ibn qayyim sea shore ship sunnah drown" style="--g-color:var(--c-2)"><span class="sw"></span>A Sea Without a Shore</a></li>
+      <li><a href="#s-21" data-key="four knowledge pen writing will creation shafii poem direct indirect adam isa hawa quran not created" style="--g-color:var(--c-3)"><span class="sw"></span>The Four Pillars of Qadar</a></li>
+      <li><a href="#s-22" data-key="fair oppress strive guide reward tawakkul jannah obligation blessings shukr hujurat" style="--g-color:var(--c-4)"><span class="sw"></span>“How Is That Fair?”</a></li>
+      <li><a href="#s-23" data-key="guidance grace gift misguidance wisdom justice criminals anam return fire liars" style="--g-color:var(--c-5)"><span class="sw"></span>Guidance Is Grace; Misguidance Is Justice</a></li>
+      <li><a href="#s-24" data-key="conclusion need allah fuqara work hard shatibi donkey crow early lazy depressed test mujahid" style="--g-color:var(--c-6)"><span class="sw"></span>The Right Conclusion: Rely and Work</a></li>
+      <li><a href="#s-25" data-key="question fire mindset complacent husn dhann hadith qudsi deathbed cry poet tashabbahu emulate noble charger" style="--g-color:var(--c-1)"><span class="sw"></span>Q&amp;A: Should I Assume I’m Destined for the Fire?</a></li>
+    </ul>
+  </nav>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- 01 -->
+    <section class="class-section" id="s-01" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">01</span>
+        <h2>Class Notices &amp; a Milestone</h2>
+        <button class="collapse-toggle" data-target="s-01" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-01">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>A break after this week</h3>
+            <span class="code-badge">Class Announcements</span>
+          </div>
+          <ul class="points">
+            <li>This is the last tafsīr class before a break; the kids’ class still runs tomorrow.</li>
+            <li>The teacher will be away for a couple of weeks — expected to be two weeks of missed classes, possibly extending to three, but not more than that in shā’ Allāh.</li>
+            <li>No exact return date yet: updates will be posted on Masjid Furqan’s Twitter, Facebook or Instagram.</li>
+            <li>Because of how the Fridays fall, the Friday tafsīr class will likely resume on <b>15 January</b> — roughly four weeks away — while other classes such as <i>Bulūgh</i> may resume sooner.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Halfway through Juz ʿAmma</h3>
+            <span class="code-badge">Walillāhil Ḥamd</span>
+          </div>
+          <ul class="points">
+            <li>With Sabbiḥisma Rabbikal Aʿlā the class begins a new sūrah — and on completing it, the class will have reached <b>halfway through Juz ʿAmma</b>.</li>
+            <li>The goal set when the class began was Juz ʿAmma and Juz Tabārak, so finishing this sūrah means a <b>quarter of the overall goal</b> is complete, bi-idhnillāhil Karīm.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 02 -->
+    <section class="class-section" id="s-02" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">02</span>
+        <h2>Makkī or Madanī? The Right Way</h2>
+        <button class="collapse-toggle" data-target="s-02" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-02">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Ibn Kathīr: “It is Makkiyyah”</h3>
+            <span class="code-badge">Al-Makkī wal-Madanī</span>
+          </div>
+          <ul class="points">
+            <li>The first thing to establish: Imām Ibn Kathīr (raḥimahullāh) states the sūrah is <b>Makkiyyah</b> — revealed in Makkah.</li>
+            <li>One of the sciences of the Qur’ān (ʿUlūm al-Qur’ān) is <i>al-Makkī wal-Madanī</i>: how to classify a sūrah as revealed in Makkah or in Madīnah.</li>
+            <li>There is a <b>right way</b> — basing it on the <i>āthār</i> (narrations) — and a <b>wrong way</b> — basing it exclusively on the content. This sūrah gives an example of both.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>The evidence: the ḥadīth of al-Barā’ ibn ʿĀzib</h3>
+            <span class="code-badge">Ṣaḥīḥ al-Bukhārī</span>
+          </div>
+          <ul class="points">
+            <li>Ibn Kathīr’s ruling rests on a ḥadīth narrated by al-Bukhārī from al-Barā’ ibn ʿĀzib (raḍiyallāhu ʿanhu), describing the arrivals in Madīnah before the Prophet ﷺ.</li>
+            <li>The first to reach Madīnah were <b>Muṣʿab ibn ʿUmayr</b> and <b>Ibn Umm Maktūm</b> (raḍiyallāhu ʿanhumā), who used to recite the Qur’ān to the people of Madīnah.</li>
+            <li>Then came ʿAmmār, Bilāl and Saʿd; then ʿUmar ibn al-Khaṭṭāb; then the Prophet ﷺ himself — and al-Barā’ describes the joy of the people of Madīnah at his arrival.</li>
+            <li>He said that by the time the Prophet ﷺ arrived, he had already learnt <b>Sabbiḥisma Rabbikal Aʿlā</b> among other sūrahs like it — so the sūrah was revealed before the Hijrah.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>“Qara’tu” meaning “I memorised”</h3>
+            <span class="code-badge">A Note on Usage</span>
+          </div>
+          <ul class="points">
+            <li>The word <i>qara’tu</i> (“I read”) here is often used to mean <i>ḥafiẓtu</i> — “I memorised / learnt.”</li>
+            <li>An example (the teacher recalls it from ash-Shaʿbī, though he isn’t certain): when a young boy came into the class he would be asked “<i>A-qara’ta al-Qur’ān?</i>” — meaning “Have you memorised the Qur’ān?”</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 03 -->
+    <section class="class-section" id="s-03" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">03</span>
+        <h2>The Wrong Way: Judging by Content</h2>
+        <button class="collapse-toggle" data-target="s-03" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-03">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The claim that it is Madanī</h3>
+            <span class="code-badge">“Qad Aflaḥa Man Tazakkā”</span>
+          </div>
+          <ul class="points">
+            <li>Some said this sūrah was revealed in Madīnah — even though al-Bukhārī’s narration is <i>ṣarīḥ</i> (explicit) that it came before the Prophet ﷺ reached Madīnah.</li>
+            <li>Their argument: the āyah “Successful is the one who <i>tazakkā</i>” — they took <i>tazakkā</i> to mean “gives zakāh,” and zakāh was not legislated until Madīnah.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Two reasons this method is unreliable</h3>
+            <span class="code-badge">Why Content Alone Fails</span>
+          </div>
+          <ul class="points">
+            <li><b>First:</b> <i>tazakkā</i> doesn’t have to mean the legislated zakāh — it can mean <i>man zakkā nafsahu</i>, whoever purifies himself.</li>
+            <li><b>Second, and stronger:</b> the class has repeatedly seen āyāt revealed long <b>before</b> the ruling (ḥukm) they point to actually came into effect.</li>
+            <li>Example from Sūrat al-Balad: <i>“Lā uqsimu bihādhal-balad, wa anta ḥillun bihādhal-balad.”</i> On the tafsīr that <i>ḥillun</i> means Makkah would become lawful for you to fight in — that only happened for one hour of one day, at the Conquest of Makkah, <b>over a decade</b> after the sūrah was revealed.</li>
+            <li>Likewise the details of zakāh — what it is, how much, when it is paid — came later; so a mention of zakāh or jihād doesn’t automatically make a sūrah Madanī, even though both were legislated in Madīnah.</li>
+            <li>Content can give you an idea, but the better approach is to look at the narrations to determine when a sūrah was revealed.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 04 -->
+    <section class="class-section" id="s-04" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">04</span>
+        <h2>The Order of Revelation</h2>
+        <button class="collapse-toggle" data-target="s-04" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-04">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>No authentic list of all 114</h3>
+            <span class="code-badge">Tartīb as-Suwar</span>
+          </div>
+          <ul class="points">
+            <li>As for narrations claiming to list the order of revelation — which sūrah came first, second, third, all the way to 114 — as far as is known, <b>none of them is authentic</b>.</li>
+            <li>Some things are known: the first revelation was <i>Iqra’</i>, and after it came <i>al-Muddaththir</i>.</li>
+            <li>But the idea of a ḥadīth listing every sūrah in order is <i>mimmā lā yaṣiḥḥu minhu shay’</i> — nothing of it is reliable.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 05 -->
+    <section class="class-section" id="s-05" style="--g-color:var(--c-5); --g-tint:var(--c-5-tint);">
+      <div class="class-head">
+        <span class="idx">05</span>
+        <h2>Muʿādh and the Length of ʿIshā’</h2>
+        <button class="collapse-toggle" data-target="s-05" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-05">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The story of Muʿādh (raḍiyallāhu ʿanhu)</h3>
+            <span class="code-badge">“Do You Want to Be a Fattān?”</span>
+          </div>
+          <ul class="points">
+            <li>This is one of the sūrahs the Prophet ﷺ recommended to Muʿādh to recite in Ṣalāt al-ʿIshā’.</li>
+            <li>Muʿādh used to pray with the Prophet ﷺ and then go and lead his own people — and when he led them, he would lengthen the prayer.</li>
+            <li>A man (the teacher recalls he had camels to tend, wallāhu aʿlam) was so troubled by the length that he broke off from the prayer behind Muʿādh and prayed alone.</li>
+            <li>Muʿādh was upset and rebuked him strongly, since reluctance in prayer is a trait of the hypocrites: “When they stand for prayer, they stand lazily.”</li>
+            <li>When the matter was brought to the Prophet ﷺ, he asked the man why; the man described how long Muʿādh made the prayer.</li>
+            <li>The Prophet ﷺ said, in meaning: “Do you want to be a <i>fattān</i> — one who puts people to trial — O Muʿādh? Why did you not pray with <b>Sabbiḥisma Rabbikal Aʿlā</b>, <b>wash-Shamsi wa Ḍuḥāhā</b>, or <b>wal-Layli idhā Yaghshā</b>?”</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>The recommended length for ʿIshā’</h3>
+            <span class="code-badge">About a Page per Rakʿah</span>
+          </div>
+          <ul class="points">
+            <li>This is the length recommended for ʿIshā’. There is no harm if the imām sometimes reads more or sometimes less, but generally ʿIshā’ should be kept around this length.</li>
+            <li>Al-Aʿlā is a little more than a page of the muṣḥaf; ash-Shams a little less — maybe two-thirds of a page; al-Layl roughly a page, give or take.</li>
+            <li>So in each rakʿah of ʿIshā’ one reads around this length — from these sūrahs or any sūrahs of the Qur’ān of similar length.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 06 -->
+    <section class="class-section" id="s-06" style="--g-color:var(--c-6); --g-tint:var(--c-6-tint);">
+      <div class="class-head">
+        <span class="idx">06</span>
+        <h2>Recited at Eid &amp; Jumuʿah</h2>
+        <button class="collapse-toggle" data-target="s-06" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-06">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Al-Aʿlā and al-Ghāshiyah</h3>
+            <span class="code-badge">Narrated by Muslim</span>
+          </div>
+          <ul class="points">
+            <li>It is narrated that the Prophet ﷺ led the Eid prayer with <b>Sabbiḥisma Rabbikal Aʿlā</b> and <b>Hal Atāka Ḥadīth al-Ghāshiyah</b>.</li>
+            <li>In the wording of Muslim’s <i>Ṣaḥīḥ</i>: he used to recite them in both Eids and on Jumuʿah — and when Eid and Jumuʿah fell on the same day, he would recite them in both prayers.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>The other Eid sūrah: Qāf</h3>
+            <span class="code-badge">Reading the Situation</span>
+          </div>
+          <ul class="points">
+            <li>The other famous sūrah he ﷺ recited at Eid is <b>Qāf wal-Qur’ān al-Majīd</b>.</li>
+            <li>The imām must look at the situation of those praying behind him: when the place is so packed there’s no room to move, it is better to read al-Aʿlā and al-Ghāshiyah to make it easy on people.</li>
+            <li>If there is more time and space — such as praying in a park or open muṣallā — and he wants to read Sūrah Qāf, that too is from the Sunnah.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 07 -->
+    <section class="class-section" id="s-07" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">07</span>
+        <h2>Recited in Witr</h2>
+        <button class="collapse-toggle" data-target="s-07" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-07">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The three sūrahs of Witr</h3>
+            <span class="code-badge">Narrated by Imām Aḥmad</span>
+          </div>
+          <ul class="points">
+            <li>Imām Aḥmad narrated from Ubayy ibn Kaʿb, ʿAbdullāh ibn ʿAbbās, ʿAbd ar-Raḥmān ibn Abzā and ʿĀ’ishah (raḍiyallāhu ʿanhum) that the Prophet ﷺ recited in Witr: <b>al-Aʿlā</b>, <b>al-Kāfirūn</b>, and <b>al-Ikhlāṣ</b>.</li>
+            <li>ʿĀ’ishah added the <i>Muʿawwidhatayn</i> — al-Falaq and an-Nās.</li>
+            <li>So the most common practice: al-Aʿlā in the first of the three rakʿahs, al-Kāfirūn in the second, al-Ikhlāṣ in the third.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>How to pray three rakʿahs of Witr</h3>
+            <span class="code-badge">Not Like Maghrib</span>
+          </div>
+          <ul class="points">
+            <li>If you pray Witr as three continuous rakʿahs, do <b>not</b> sit for a middle tashahhud — stand straight through and sit only at the end, because of the ḥadīth prohibiting making Witr resemble Maghrib.</li>
+            <li>Alternatively, pray two, give salām, then stand and pray one — the same three sūrahs apply.</li>
+            <li>Reciting these sūrahs is from the <i>mustaḥabbāt</i> (recommended acts) — not obligatory.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 08 -->
+    <section class="class-section" id="s-08" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">08</span>
+        <h2>The Names of the Sūrah</h2>
+        <button class="collapse-toggle" data-target="s-08" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-08">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>What the sūrah is called</h3>
+            <span class="code-badge">Sabbiḥ · al-Aʿlā</span>
+          </div>
+          <ul class="points">
+            <li>Through the generations it has been most commonly known by its first āyah: <b>Sūrah Sabbiḥisma Rabbikal Aʿlā</b>.</li>
+            <li>It is also called <b>Sūrah Sabbiḥ</b> in shortened form, and in some books of tafsīr <b>Sūrat al-Aʿlā</b>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Names of sūrahs in general</h3>
+            <span class="code-badge">Not All Are Narrated</span>
+          </div>
+          <ul class="points">
+            <li>Generally, the names of the sūrahs are not all narrated from the Prophet ﷺ — he named certain ones, such as al-Baqarah, Āl ʿImrān, and al-Ikhlāṣ.</li>
+            <li>Even then there are different names: the Prophet ﷺ himself referred to al-Ikhlāṣ as “<i>Allāhul-Wāḥid aṣ-Ṣamad</i>.” Many sūrahs have several names.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 09 -->
+    <section class="class-section" id="s-09" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">09</span>
+        <h2>Sabbiḥ: Declaring Allah Perfect</h2>
+        <button class="collapse-toggle" data-target="s-09" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-09">
+      <div class="class-body-inner">
+
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 1</span>
+          <p class="ayah-ar arabic">سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى</p>
+          <p class="ayah-en">"Exalt the name of your Lord, the Most High," — Sahih International</p>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>The command and its literal sense</h3>
+            <span class="code-badge">Sabbiḥ = Say “Subḥān”</span>
+          </div>
+          <ul class="points">
+            <li>The sūrah opens with a command: <i>sabbiḥ</i> — make tasbīḥ, i.e. say <i>subḥānallāh</i>.</li>
+            <li>Literally, <i>sabbiḥisma rabbik</i> means to say <i>subḥāna rabbī</i>; brought together with <i>al-Aʿlā</i>, it means to say <b>subḥāna rabbiyal-aʿlā</b>.</li>
+            <li><i>Sabbiḥ</i>: glorify. <i>Isma rabbik</i>: the name of your Lord. <i>Al-Aʿlā</i>: the Most High.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Kalimat at-Tanzīh</h3>
+            <span class="code-badge">Free of Every Imperfection</span>
+          </div>
+          <ul class="points">
+            <li><i>Subḥānallāh</i> is a <b>word of tanzīh</b>: declaring Allah perfect and free of all imperfections — “how perfect and free of imperfection You are.”</li>
+            <li>It declares Allah free of every imperfect or false thing said about Him, and announces your opposition to it.</li>
+            <li>That is why the word appears when disbelievers say evil things of Allah — “they say Allah has taken a son — <i>subḥānahu</i>!” — Allah is free of what they say.</li>
+            <li>Allah has <i>al-Asmā’ al-Ḥusnā</i> (the teacher recalls this from Sūrat al-Aʿrāf): <i>ḥusnā</i> means the peak and pinnacle of beauty and perfection — nothing is more beautiful or more perfect than these names.</li>
+            <li>There is no deficiency (<i>naqṣ</i>), flaw, error or imperfection in Allah’s names and attributes, and no comparison between them and His creation.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>What tasbīḥ negates</h3>
+            <span class="code-badge">Falsehoods Said About Allah</span>
+          </div>
+          <ul class="points">
+            <li>Saying <i>subḥānallāh</i> entails negating of Allah everything He negated of Himself, and everything the Prophet ﷺ negated of Him from what people said without knowledge:</li>
+            <li>That Allah took a son; that the angels are His daughters; that Allah oppresses (“Why has Allah done this to me?”); and comparisons with creation, like those who said ʿUzayr is the son of Allah.</li>
+            <li>Against all such falsehood, tasbīḥ affirms that everything about Allah is the pinnacle of perfection and beauty, and each of His names and attributes is understood only in that light.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Tasbīḥ on seeing human flaws</h3>
+            <span class="code-badge">How Perfect Allah Is — and How Imperfect We Are</span>
+          </div>
+          <ul class="points">
+            <li>It is also fitting to say <i>subḥānallāh</i> when reflecting on the mistakes and flaws of the creation — when someone does something wrong.</li>
+            <li>It means: how perfect Allah is, and look how imperfect we are — we slip, err, and fall short, often; Allah is perfect in every way.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 10 -->
+    <section class="class-section" id="s-10" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">10</span>
+        <h2>General &amp; Specific Adhkār</h2>
+        <button class="collapse-toggle" data-target="s-10" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-10">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>A general dhikr for any time</h3>
+            <span class="code-badge">Light on the Tongue, Heavy on the Scale</span>
+          </div>
+          <ul class="points">
+            <li>Tasbīḥ is among the adhkār that are both <b>general</b> and <b>specific</b>.</li>
+            <li>General: it may be said at any time — <i>subḥānallāh, subḥānallāhil-ʿaẓīm</i>.</li>
+            <li>It is from the words light on the tongue, heavy on the scales, and beloved to the Most Merciful — the final ḥadīth of Ṣaḥīḥ al-Bukhārī: <i>subḥānallāhi wa biḥamdihi, subḥānallāhil-ʿaẓīm</i>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Specific: rukūʿ and sujūd</h3>
+            <span class="code-badge">The Wording for Sujūd</span>
+          </div>
+          <ul class="points">
+            <li>Specific: certain times have set wordings — <i>subḥāna rabbiyal-ʿaẓīm</i> in rukūʿ and <i>subḥāna rabbiyal-aʿlā</i> in sujūd.</li>
+            <li>The opening of this sūrah takes the form <i>subḥāna rabbiyal-aʿlā</i>, and a ḥadīth indicates this is to be said in sujūd.</li>
+            <li>At the end of Sūrat al-Ḥāqqah — “<i>wa innahu laḥaqqul-yaqīn, fasabbiḥ bismi rabbikal-ʿaẓīm</i>” — the Prophet ﷺ said to place it in your rukūʿ.</li>
+            <li>And for <i>sabbiḥisma rabbikal-aʿlā</i> he said to place it in your sujūd — that specific wording belongs to sujūd.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 11 -->
+    <section class="class-section" id="s-11" style="--g-color:var(--c-5); --g-tint:var(--c-5-tint);">
+      <div class="class-head">
+        <span class="idx">11</span>
+        <h2>Rabb: Lord, Owner, Nurturer</h2>
+        <button class="collapse-toggle" data-target="s-11" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-11">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The linguistic meaning</h3>
+            <span class="code-badge">Sayyid · Mālik · al-Muṭāʿ</span>
+          </div>
+          <ul class="points">
+            <li>The word <i>Rabb</i> was covered in the tafsīr of al-Fātiḥah, so only a summary here.</li>
+            <li>In the language of the Arabs, <i>rabb</i> means the master, the owner, the one who is obeyed — the commander who controls everything; the sovereign.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Tawḥīd ar-Rubūbiyyah</h3>
+            <span class="code-badge">Allah’s Oneness in His Actions</span>
+          </div>
+          <ul class="points">
+            <li>Allah’s lordship (<i>rubūbiyyah</i>) revolves around all of His actions — everything Allah does.</li>
+            <li>So <i>tawḥīd ar-rubūbiyyah</i> is to declare Allah one in His actions: creating, controlling, providing, sustaining, giving life and causing death, sending down rain, owning all in the heavens and earth, and giving reward — all of which belong to Allah alone.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Al-Murabbī: two kinds of nurturing</h3>
+            <span class="code-badge">Tarbiyah ʿĀmmah &amp; Khāṣṣah</span>
+          </div>
+          <ul class="points">
+            <li>From the meanings of <i>Rabb</i> is <b>al-Murabbī</b> — the One who nurtures.</li>
+            <li><b>General tarbiyah:</b> everything is under His care — believer and disbeliever, animals, plants — given the basics to live, thrive, and know what benefits and harms them.</li>
+            <li><b>Specific tarbiyah:</b> given to the people of īmān — Allah nurtures and protects your īmān and causes it to grow until you die upon it, by His permission, grace and mercy.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Why the prophets called on “Rabbī”</h3>
+            <span class="code-badge">Insight from Imām as-Saʿdī</span>
+          </div>
+          <ul class="points">
+            <li>Imām as-Saʿdī mentioned this as a reason the prophets called upon Allah most often by the name <i>Rabb</i> — most prophetic duʿā’s begin “<i>Rabbī</i>” or “<i>Rabbanā</i>.”</li>
+            <li>It recalls that Allah gave the special gift of īmān — and to the prophets the even more special gift of prophethood — nurtured them upon it, and protected it and them so they could deliver it as commanded. This is <i>tarbiyah khāṣṣah</i>.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 12 -->
+    <section class="class-section" id="s-12" style="--g-color:var(--c-6); --g-tint:var(--c-6-tint);">
+      <div class="class-head">
+        <span class="idx">12</span>
+        <h2>Al-Aʿlā: The Three Meanings</h2>
+        <button class="collapse-toggle" data-target="s-12" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-12">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Ahl as-Sunnah affirm three meanings</h3>
+            <span class="code-badge">Highness in Every Sense</span>
+          </div>
+          <ul class="points">
+            <li>Ahl as-Sunnah wal-Jamāʿah affirm three meanings for Allah’s name <b>al-Aʿlā</b>, and they affirm all of them — unlike some groups who affirmed some and left others.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>1 · Allah Himself is above His creation</h3>
+            <span class="code-badge">ʿUluw adh-Dhāt</span>
+          </div>
+          <ul class="points">
+            <li>Allah is high above His creation, above the heavens, and described with highness and being above.</li>
+            <li>Some scholars mentioned 2,000 evidences from the Qur’ān and Sunnah for this; others mentioned 1,000. In reality the evidences are so many that no other position can be held.</li>
+            <li>Allah is not described with created directions — north, east, south, west — but He is described as being above.</li>
+            <li>The servant girl: her master had struck her and was remorseful, so he brought her to the Prophet ﷺ. He asked her, “Where is Allah?” She said, “In the heavens” (i.e. above them). He asked, “Who am I?” She said, “You are the Messenger of Allah.” He said, “Free her, for she is a believer.”</li>
+            <li>Many āyāt mention Allah being above the heavens — that the good word ascends to Him, that He sent the Qur’ān down in the Night of Qadr — such āyāt number in the hundreds.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>2 · Highest in status</h3>
+            <span class="code-badge">ʿUluw al-Qadr</span>
+          </div>
+          <ul class="points">
+            <li>No one is higher in status, greater in rank, or loftier in position than Allah.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>3 · High in subjugation and control</h3>
+            <span class="code-badge">ʿUluw al-Qahr</span>
+          </div>
+          <ul class="points">
+            <li>Allah subjugates His servants: He is in control of them, high above them, and they are beneath Him and under His control.</li>
+            <li>None of them escapes His control for the blink of an eye, and no one’s will can override the will of Allah. He is <i>al-Wāḥid al-Qahhār</i> — everything is within His command.</li>
+            <li>All three meanings are within the name: Allah is high in status, high in power and control, and high above the heavens — in a way befitting His majesty, not resembling His creation. This āyah itself is one of the proofs: the Most High; nothing is higher than Allah.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 13 -->
+    <section class="class-section" id="s-13" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">13</span>
+        <h2>Tasbīḥ: Negation and Affirmation</h2>
+        <button class="collapse-toggle" data-target="s-13" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-13">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Two sides of the same coin</h3>
+            <span class="code-badge">Free of Flaw = Most Perfect</span>
+          </div>
+          <ul class="points">
+            <li>Tasbīḥ carries the meaning of declaring Allah free of imperfections — but also a companion meaning that goes with it.</li>
+            <li>If Allah is free of all imperfections, then Allah is the most perfect. So sometimes tasbīḥ carries the sense “Allah is most perfect,” and sometimes “Allah has no imperfection” — two sides of one coin.</li>
+            <li>We often think of it only in negative contexts (“they say Allah took a son — subḥānahu”), but here it comes in the context of <b>affirming</b> perfection.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>“Ism” as a whole category</h3>
+            <span class="code-badge">Ism Jins — All the Names</span>
+          </div>
+          <ul class="points">
+            <li>Here <i>ism</i> doesn’t mean one particular name of Allah (and Allah knows best): grammatically it carries the sense of an <i>ism jins</i> — a generic noun covering all the names.</li>
+            <li>So it points to the perfection of all of Allah’s names — none has any imperfection — and likewise none of His attributes has any imperfection.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>We praise Him as He taught us</h3>
+            <span class="code-badge">Lā Uḥṣī Thanā’an ʿAlayk</span>
+          </div>
+          <ul class="points">
+            <li>This is how Allah has taught us to praise Him — and in reality we wouldn’t know how to praise Allah unless He taught us.</li>
+            <li>The Prophet ﷺ used to say in duʿā’, in meaning: “I cannot enumerate Your praise; You are as You have praised Yourself.” We can only praise Allah the way He praised Himself.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 14 -->
+    <section class="class-section" id="s-14" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">14</span>
+        <h2>Questions Saved for Next Lesson</h2>
+        <button class="collapse-toggle" data-target="s-14" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-14">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Two topics deferred</h3>
+            <span class="code-badge">Coming Up</span>
+          </div>
+          <ul class="points">
+            <li>The difference between <i>sabbiḥ bismi rabbik</i> (with the letter <i>bā’</i>) and <i>sabbiḥisma rabbik</i> (without it) — a little harder to follow without Arabic, so it may be covered next lesson.</li>
+            <li>Whether one should say <i>subḥāna rabbiyal-aʿlā</i> upon hearing this āyah, inside or outside the prayer — a sizeable topic in terms of its narrations, also deferred.</li>
+            <li>There is much to say about this first āyah; the class moves to the next āyah for context and will return to these issues.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 15 -->
+    <section class="class-section" id="s-15" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">15</span>
+        <h2>Created, Then Proportioned</h2>
+        <button class="collapse-toggle" data-target="s-15" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-15">
+      <div class="class-body-inner">
+
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 2</span>
+          <p class="ayah-ar arabic">ٱلَّذِى خَلَقَ فَسَوَّىٰ</p>
+          <p class="ayah-en">"Who created and proportioned" — Sahih International</p>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Ibn Kathīr’s explanation</h3>
+            <span class="code-badge">Every Creature in the Best of Forms</span>
+          </div>
+          <ul class="points">
+            <li>Ibn Kathīr said: Allah created the creation and fashioned every created thing in the best of forms.</li>
+            <li>English translations render <i>sawwā</i> as “proportioned.” (The teacher is not a great fan of existing English translations — they are in need of improvement.)</li>
+            <li>Some explained it as: Allah created mankind upright and in proportion — each part in its correct size, place and shape.</li>
+            <li>Allah created every created thing in the form that suits it — suited to its needs and to the purpose for which it was created.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 16 -->
+    <section class="class-section" id="s-16" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">16</span>
+        <h2>Changing the Creation of Allah</h2>
+        <button class="collapse-toggle" data-target="s-16" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-16">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>A side note on a grave sin</h3>
+            <span class="code-badge">Not Content With What Allah Gave</span>
+          </div>
+          <ul class="points">
+            <li>The āyah leads to a side note: the severity of changing the creation of Allah — being dissatisfied with what Allah has given you.</li>
+            <li>Things like cosmetic surgery fall under this; Allah told us in the Qur’ān that Shayṭān promised he would command people to change Allah’s creation.</li>
+            <li>The starting point: Allah chose your form — He created you and gave you the proportion and shape best suited to you.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Correcting a defect is not changing creation</h3>
+            <span class="code-badge">Restoration Falls Under Medicine</span>
+          </div>
+          <ul class="points">
+            <li>This doesn’t mean you can’t correct a deficiency: rebuilding a broken tooth, restoring discoloured teeth to their original colour, replacing a lost limb, or surgery to restore a face burnt in a fire.</li>
+            <li>These return you to how Allah created you — not changing it — and come under medicine.</li>
+            <li>Changing Allah’s creation mostly concerns cosmetic and beauty treatments whose goal is to alter what Allah gave you; there are specific aḥādīth on this in the Sunnah.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 17 -->
+    <section class="class-section" id="s-17" style="--g-color:var(--c-5); --g-tint:var(--c-5-tint);">
+      <div class="class-head">
+        <span class="idx">17</span>
+        <h2>Khalq vs. Taswiyah</h2>
+        <button class="collapse-toggle" data-target="s-17" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-17">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>When “khalq” stands alone vs. together</h3>
+            <span class="code-badge">General and Specific</span>
+          </div>
+          <ul class="points">
+            <li>The <i>fā’</i> (“then”) usually indicates <i>taʿqīb</i> — what follows comes immediately after.</li>
+            <li><i>Khalq</i> (creation) is a very general word: on its own it covers all stages of creation; mentioned alongside other actions or names, each refers to a separate stage.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Al-Khāliq, al-Bāri’, al-Muṣawwir</h3>
+            <span class="code-badge">Three Stages of Creation</span>
+          </div>
+          <ul class="points">
+            <li>In a very simple sense all three mean “Creator” — but together each refers to a different element:</li>
+            <li><b>Al-Khāliq:</b> the One who willed/determined it — the closest English word is something like “design.”</li>
+            <li><b>Al-Bāri’:</b> the One who brought it into existence from nothing.</li>
+            <li><b>Al-Muṣawwir:</b> the One who fashioned and shaped it into its form (<i>ṣūrah</i>).</li>
+            <li>Here <i>khalq</i> is paired with <i>taswiyah</i>: <i>khalaqa</i> = to will it and bring it from nothing; <i>sawwā</i> = to proportion and fashion it. Allah knows best.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 18 -->
+    <section class="class-section" id="s-18" style="--g-color:var(--c-6); --g-tint:var(--c-6-tint);">
+      <div class="class-head">
+        <span class="idx">18</span>
+        <h2>Qaddara: Decree and Measure</h2>
+        <button class="collapse-toggle" data-target="s-18" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-18">
+      <div class="class-body-inner">
+
+        <div class="ayah-block">
+          <span class="ayah-ref">Verse 3</span>
+          <p class="ayah-ar arabic">وَٱلَّذِى قَدَّرَ فَهَدَىٰ</p>
+          <p class="ayah-en">"And who destined and [then] guided" — Sahih International</p>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Two correct ways to read “qaddara”</h3>
+            <span class="code-badge">Decreed / Measured</span>
+          </div>
+          <ul class="points">
+            <li>There are two ways to look at <i>qaddara</i>, and both are correct.</li>
+            <li><b>As al-qadar, the divine decree:</b> Mujāhid said Allah guided mankind either to wretchedness or happiness — to be from the people of the Fire or of Jannah.</li>
+            <li><b>As measuring:</b> the word originally means to measure or determine something and give it its proper measure — hence translations like “who measured, then guided.”</li>
+            <li>Allah measured and decreed everything for His creation — lifespan, life’s final outcome, everything — and nothing they do goes outside His decree.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 19 -->
+    <section class="class-section" id="s-19" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">19</span>
+        <h2>The Levels of Hidāyah</h2>
+        <button class="collapse-toggle" data-target="s-19" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-19">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Hidāyah ʿĀmmah — guidance to live</h3>
+            <span class="code-badge">Given to All Creation</span>
+          </div>
+          <ul class="points">
+            <li>General guidance lets every creature live: how does your heart know to beat, your lungs to breathe? How do you know what food is poisonous?</li>
+            <li>How does a baby know to drink its mother’s milk? How do you know when you’re hungry or thirsty, or have eaten too much? How to earn and live?</li>
+            <li>Not formal education — human instincts, survival instinct. All of it is from Allah’s general guidance, given to believer and disbeliever, human and animal.</li>
+            <li>Look at animals’ instincts — amazing how Allah guided them to know what to eat, what to flee, and how to live.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Hidāyah Khāṣṣah — īmān and tawfīq</h3>
+            <span class="code-badge">Given to Few</span>
+          </div>
+          <ul class="points">
+            <li>Specific guidance is the guidance of īmān and <i>tawfīq</i> — Allah gives you faith and success in following it.</li>
+            <li>Allah gives this to only a few; looking at the world, most people have not been given it.</li>
+            <li>People are not equal in it: Allah gives more to some than others, and more success to some than others.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Hidāyah Akhaṣṣ — guidance within guidance</h3>
+            <span class="code-badge">Nūrun ʿalā Nūr</span>
+          </div>
+          <ul class="points">
+            <li>An even more specific guidance: among the Muslims, Allah guides you to the Book, the Sunnah of the Prophet ﷺ, and the understanding of the Ṣaḥābah and those who followed them in goodness — light upon light.</li>
+            <li>These are the smallest of the small: how many Muslims are there compared to the world? How many of them practise at all? How many practise according to the Book, the Sunnah and the way of the Salaf? <i>Aqall al-qalīl</i>.</li>
+            <li>That is Allah’s grace — so if Allah gave you tawfīq to it, don’t let it go; bite onto it with your molar teeth. It is a great gift.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 20 -->
+    <section class="class-section" id="s-20" style="--g-color:var(--c-2); --g-tint:var(--c-2-tint);">
+      <div class="class-head">
+        <span class="idx">20</span>
+        <h2>A Sea Without a Shore</h2>
+        <button class="collapse-toggle" data-target="s-20" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-20">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Ibn al-Qayyim’s warning</h3>
+            <span class="code-badge">Sail on the Ship of the Sunnah</span>
+          </div>
+          <ul class="points">
+            <li>A brief word on qadar before stopping, because it’s important that people understand it properly.</li>
+            <li>Imām Ibn al-Qayyim described qadar as <b>a sea without a shore</b>: whoever sails on the ship of the Sunnah is saved, and whoever departs from the Sunnah in it will inevitably drown.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 21 -->
+    <section class="class-section" id="s-21" style="--g-color:var(--c-3); --g-tint:var(--c-3-tint);">
+      <div class="class-head">
+        <span class="idx">21</span>
+        <h2>The Four Pillars of Qadar</h2>
+        <button class="collapse-toggle" data-target="s-21" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-21">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>1 · Knowledge</h3>
+            <span class="code-badge">Allah Knows Everything</span>
+          </div>
+          <ul class="points">
+            <li>Allah knows what has happened and what will happen, the possible and the impossible, past, present and future — every possible and impossible permutation.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>2 · Writing</h3>
+            <span class="code-badge">The Pen Was Commanded to Write</span>
+          </div>
+          <ul class="points">
+            <li>Allah commanded the Pen to write. It asked, “What shall I write?” He said: write everything that will happen until the Day of Judgment.</li>
+            <li>That is not difficult for Allah: if He knows everything, commanding the Pen to write it is not hard — He is able to do all things.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>3 · Will</h3>
+            <span class="code-badge">Your Will Under His Will</span>
+          </div>
+          <ul class="points">
+            <li>Nothing happens except by Allah’s will. You have free will, but it is beneath His will: “for whoever wills among you to be upright — and you do not will except that Allah wills, Lord of the worlds.”</li>
+            <li>Example: today I willed to recite a juz’ of Qur’ān, but Allah didn’t will it — I forgot, got busy, got distracted. My choice is mine and I’ll be rewarded for the intention if Allah accepts it; whether it happens is Allah’s will.</li>
+          </ul>
+          <div class="quote">“What You will comes to be, even if I do not will it; and what I will, if You do not will it, does not come to be.” — the opening of Imām ash-Shāfiʿī’s verses on qadar (paraphrased)</div>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Imām ash-Shāfiʿī’s poem, explained</h3>
+            <span class="code-badge">The Rest of the Verses</span>
+          </div>
+          <ul class="points">
+            <li>You created Your servants according to what You know; in Your knowledge both the young and the old move — none goes outside it.</li>
+            <li>This one You blessed, and that one You forsook; this one You helped, and that one You did not.</li>
+            <li>Among them are the wretched (of the Fire) and the happy (of Jannah); among them the ugly and the beautiful.</li>
+            <li>It summarises that Allah’s will is above everything — yet you have a will; otherwise how could anyone be punished for what wasn’t their choice? You can wish all you want, but you can’t achieve a thing until Allah enables it.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>4 · Creation</h3>
+            <span class="code-badge">Directly and Indirectly</span>
+          </div>
+          <ul class="points">
+            <li>Everything in the universe — objects and actions — is created by Allah. (Note: the Qur’ān is the speech of Allah and is <b>not</b> created.)</li>
+            <li>How does that fit with science? Simple: Allah creates <b>directly</b> and <b>indirectly</b>.</li>
+            <li>Ask anyone “Who created you?” — “Allah.” Yet you came through a biological process: half your mother’s genes and half your father’s. These don’t contradict.</li>
+            <li>Direct: Allah created Ādam (from clay and water) and ʿĪsā. Indirect: He created Ḥawwā’ for Ādam, guided them to have children, and decreed it — still Allah’s creation, but indirect.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 22 -->
+    <section class="class-section" id="s-22" style="--g-color:var(--c-4); --g-tint:var(--c-4-tint);">
+      <div class="class-head">
+        <span class="idx">22</span>
+        <h2>“How Is That Fair?”</h2>
+        <button class="collapse-toggle" data-target="s-22" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-22">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>The question</h3>
+            <span class="code-badge">Choice, Will, and Punishment</span>
+          </div>
+          <ul class="points">
+            <li>Someone may ask: I have a choice to do good or bad, Allah will punish me for it, yet my choices don’t happen without His will — how is that fair?</li>
+            <li>First: <b>your Lord does not wrong anyone</b>. When dealing with qadar, always remember this.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Allah promised to guide those who strive</h3>
+            <span class="code-badge">“Those Who Strive for Us…”</span>
+          </div>
+          <ul class="points">
+            <li>Allah promised: “Those who strive for Us, We will surely guide them to Our ways.” If you try your best and make the right choices, Allah promised you guidance.</li>
+            <li>And Allah promised not to let the reward of those who strive be lost.</li>
+            <li>True, not everything you choose will happen — but that is from Allah’s mercy, since you sometimes choose what is very bad for you; you may love something that isn’t good for you, so Allah gives you something different. Sometimes He tests you.</li>
+            <li>Every time, you’re rewarded for your efforts and intentions, and Allah gives you tawfīq to make your choices turn out well.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>The lesson: total reliance on Allah</h3>
+            <span class="code-badge">You Can’t Choose Guidance for Yourself</span>
+          </div>
+          <ul class="points">
+            <li>This teaches the importance of relying on Allah: you can’t say, “I thought about it last night and decided to be from the people of Jannah” — it isn’t in your hands.</li>
+            <li>Decided? Then start working hard for it and ask Allah — if you don’t trust in Allah, perhaps He won’t give it to you.</li>
+            <li>Allah is under no obligation to give anyone Jannah. If He punished all of us He would do no wrong — we are His servants.</li>
+            <li>His blessings are millions of times greater than our good deeds; every good deed is itself a blessing deserving thanks — and even thanking Allah is a blessing deserving thanks. You can never repay Him; everyone falls short and deserves punishment.</li>
+            <li>So guidance is a grace: Allah made īmān beloved to you, beautified it in your hearts, and made you hate disbelief, defiance and disobedience — as a bounty and favour from Him (Sūrat al-Ḥujurāt). He is All-Knowing of who deserves it and All-Wise in giving or withholding it.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 23 -->
+    <section class="class-section" id="s-23" style="--g-color:var(--c-5); --g-tint:var(--c-5-tint);">
+      <div class="class-head">
+        <span class="idx">23</span>
+        <h2>Guidance Is Grace; Misguidance Is Justice</h2>
+        <button class="collapse-toggle" data-target="s-23" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-23">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>Guidance: a pure gift</h3>
+            <span class="code-badge">Faḍl — Not Earned</span>
+          </div>
+          <ul class="points">
+            <li>Guidance and misguidance are in Allah’s hands: He guides whom He wills as a blessing, grace and favour.</li>
+            <li>He didn’t guide you because you deserved it — it is a gift. Perhaps He gave it because of something He saw of your sincerity, or what you hope was sincerity — but it remains nothing more than a gift. And doesn’t Allah know best who will be grateful?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Misguidance: wisdom and justice</h3>
+            <span class="code-badge">Believers ≠ Criminals</span>
+          </div>
+          <ul class="points">
+            <li>Allah misguides out of wisdom and justice: the believers can’t be made like the criminals.</li>
+            <li>Someone who spent life as a criminal and evildoer, disbelieving and harming people, can’t be treated equally to one who believed and did good. Justice requires that there be those who are misguided.</li>
+            <li>See that justice in the Qur’ān: when the disbelievers are made to stand over the Fire they will beg to be returned to earth, promising to believe and never deny Allah’s signs.</li>
+            <li>Allah says rather what they used to hide has become apparent — and if they were returned, they would go back to what they were forbidden; they are liars.</li>
+            <li>Even in Hell their pleas aren’t sincere — no genuine remorse, only an excuse to get out and repeat the same. They are deserving, by Allah’s justice and wisdom.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 24 -->
+    <section class="class-section" id="s-24" style="--g-color:var(--c-6); --g-tint:var(--c-6-tint);">
+      <div class="class-head">
+        <span class="idx">24</span>
+        <h2>The Right Conclusion: Rely and Work</h2>
+        <button class="collapse-toggle" data-target="s-24" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-24">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>What studying qadar should produce</h3>
+            <span class="code-badge">Two Conclusions</span>
+          </div>
+          <ul class="points">
+            <li><b>First:</b> you are in desperate need of Allah’s help — “O people, you are the poor in need of Allah, and Allah is the Free of need, the Praiseworthy.” Without His help you won’t find guidance.</li>
+            <li><b>Second:</b> you need to work hard, because Allah promised to help those who work hard. (The audio briefly cut out here.)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>How a great scholar got his knowledge</h3>
+            <span class="code-badge">Attributed to ash-Shāṭibī (as the teacher recalls)</span>
+          </div>
+          <ul class="points">
+            <li>Asked how he became the imām of his region with such vast knowledge, he said:</li>
+            <li><b>Nafy al-iʿtimād</b> — I stopped relying on myself and relied on Allah.</li>
+            <li><b>Travelling the lands</b> — from country to country, city to city.</li>
+            <li><b>Patience like the donkey’s</b> — you load bags on it and it just keeps going one step after another; or, in another narration, patience like the <i>jamād</i> — a stake in the ground that doesn’t move whatever wind, rain or dust blows against it.</li>
+            <li><b>Rising early like the crow.</b></li>
+            <li>He didn’t say, “If Allah wants me to be a scholar, I will be.” He got it through two things: <b>complete reliance on Allah</b> and <b>effort</b>. That is how you get anything you truly want in life.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>The test of whether you understood</h3>
+            <span class="code-badge">Lazy or Despondent = Go Back and Study</span>
+          </div>
+          <ul class="points">
+            <li>If someone studies qadar and becomes lazy, they haven’t understood it — they must go back and study again.</li>
+            <li>If they become depressed or despondent — “there’s no point, I may as well go to Jahannam, that’s what Allah made me for” — they also didn’t understand.</li>
+            <li>The one who understood says: “I’m going to work really hard, and I know I can’t do anything without Allah.” That is your test.</li>
+            <li>So when you hear Mujāhid say Allah guided some to wretchedness and some to happiness, don’t conclude “I must be created for the Fire, it doesn’t matter what I do.”</li>
+            <li>Rather: those who strive, are sincere, try their best and trust in Allah — Allah guides them to happiness; those who are lazy, use qadar as an excuse and think evil thoughts — Allah created them for what He created them for.</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+    <!-- 25 -->
+    <section class="class-section" id="s-25" style="--g-color:var(--c-1); --g-tint:var(--c-1-tint);">
+      <div class="class-head">
+        <span class="idx">25</span>
+        <h2>Q&amp;A: Should I Assume I’m Destined for the Fire?</h2>
+        <button class="collapse-toggle" data-target="s-25" aria-expanded="true" aria-label="Collapse section">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="class-body-outer" id="body-s-25">
+      <div class="class-body-inner">
+
+        <div class="card">
+          <div class="card-top">
+            <h3>No — but keep the possibility in mind</h3>
+            <span class="code-badge">Fear Without Despair</span>
+          </div>
+          <ul class="points">
+            <li><b>Question:</b> should we always assume we’re destined for the Fire so as not to become complacent?</li>
+            <li>No. Being “destined for the Fire” means no way out — wherever Allah destined you is where you go. To condemn yourself with certainty is <i>sū’ aẓ-ẓann</i> — thinking ill of Allah.</li>
+            <li>Allah says in a ḥadīth qudsī: “I am as My servant thinks of Me.” So don’t hold such negative thoughts.</li>
+            <li>But always bear in mind you don’t know your qadar — what Allah has decreed for you tomorrow or the day after. So use everything you have, keep working hard, and keep begging Allah.</li>
+            <li>That is part of the fear of Allah that should be in your heart. Some imāms of Islam wept on their deathbeds; asked why, after lives of teaching and good, they said: “I don’t know whether I’m going here or there.”</li>
+            <li>That not-knowing is one of the benefits of qadar: you work hard, beg Allah, and strive to be among those for whom Allah decreed good — and you try to emulate them.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top">
+            <h3>Resemble the noble</h3>
+            <span class="code-badge">“Tashabbahū in lam takūnū mithlahum…”</span>
+          </div>
+          <ul class="points">
+            <li>A poet said, in meaning: resemble the noble even if you can’t be like them — for resembling the noble is itself success.</li>
+            <li>You may not be like Abū Bakr, ʿUmar, ʿUthmān or ʿAlī (raḍiyallāhu ʿanhum), a prophet, or the Ṣaḥābah — but at least try to copy parts of them; that in itself is success.</li>
+            <li>The recording ends as a question on becoming a student of knowledge begins — with a light-hearted aside about the phone charger: you can say you know about qadar, but you can’t say “I wish I’d brought my other charger.”</li>
+          </ul>
+        </div>
+
+      </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<div id="quickPanel">
+  <div class="qp-head">Jump to Section</div>
+  <ul id="qpList">
+    <li data-target="s-01"><a href="#s-01" style="--qc:var(--c-1)"><span class="qp-idx">01</span>Class Notices &amp; a Milestone</a><span class="qp-toggle" data-target="s-01"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-02"><a href="#s-02" style="--qc:var(--c-2)"><span class="qp-idx">02</span>Makkī or Madanī? The Right Way</a><span class="qp-toggle" data-target="s-02"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-03"><a href="#s-03" style="--qc:var(--c-3)"><span class="qp-idx">03</span>The Wrong Way: Judging by Content</a><span class="qp-toggle" data-target="s-03"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-04"><a href="#s-04" style="--qc:var(--c-4)"><span class="qp-idx">04</span>The Order of Revelation</a><span class="qp-toggle" data-target="s-04"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-05"><a href="#s-05" style="--qc:var(--c-5)"><span class="qp-idx">05</span>Muʿādh and the Length of ʿIshā’</a><span class="qp-toggle" data-target="s-05"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-06"><a href="#s-06" style="--qc:var(--c-6)"><span class="qp-idx">06</span>Recited at Eid &amp; Jumuʿah</a><span class="qp-toggle" data-target="s-06"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-07"><a href="#s-07" style="--qc:var(--c-1)"><span class="qp-idx">07</span>Recited in Witr</a><span class="qp-toggle" data-target="s-07"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-08"><a href="#s-08" style="--qc:var(--c-2)"><span class="qp-idx">08</span>The Names of the Sūrah</a><span class="qp-toggle" data-target="s-08"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-09"><a href="#s-09" style="--qc:var(--c-3)"><span class="qp-idx">09</span>Sabbiḥ: Declaring Allah Perfect</a><span class="qp-toggle" data-target="s-09"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-10"><a href="#s-10" style="--qc:var(--c-4)"><span class="qp-idx">10</span>General &amp; Specific Adhkār</a><span class="qp-toggle" data-target="s-10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-11"><a href="#s-11" style="--qc:var(--c-5)"><span class="qp-idx">11</span>Rabb: Lord, Owner, Nurturer</a><span class="qp-toggle" data-target="s-11"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-12"><a href="#s-12" style="--qc:var(--c-6)"><span class="qp-idx">12</span>Al-Aʿlā: The Three Meanings</a><span class="qp-toggle" data-target="s-12"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-13"><a href="#s-13" style="--qc:var(--c-1)"><span class="qp-idx">13</span>Tasbīḥ: Negation and Affirmation</a><span class="qp-toggle" data-target="s-13"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-14"><a href="#s-14" style="--qc:var(--c-2)"><span class="qp-idx">14</span>Questions Saved for Next Lesson</a><span class="qp-toggle" data-target="s-14"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-15"><a href="#s-15" style="--qc:var(--c-3)"><span class="qp-idx">15</span>Created, Then Proportioned</a><span class="qp-toggle" data-target="s-15"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-16"><a href="#s-16" style="--qc:var(--c-4)"><span class="qp-idx">16</span>Changing the Creation of Allah</a><span class="qp-toggle" data-target="s-16"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-17"><a href="#s-17" style="--qc:var(--c-5)"><span class="qp-idx">17</span>Khalq vs. Taswiyah</a><span class="qp-toggle" data-target="s-17"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-18"><a href="#s-18" style="--qc:var(--c-6)"><span class="qp-idx">18</span>Qaddara: Decree and Measure</a><span class="qp-toggle" data-target="s-18"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-19"><a href="#s-19" style="--qc:var(--c-1)"><span class="qp-idx">19</span>The Levels of Hidāyah</a><span class="qp-toggle" data-target="s-19"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-20"><a href="#s-20" style="--qc:var(--c-2)"><span class="qp-idx">20</span>A Sea Without a Shore</a><span class="qp-toggle" data-target="s-20"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-21"><a href="#s-21" style="--qc:var(--c-3)"><span class="qp-idx">21</span>The Four Pillars of Qadar</a><span class="qp-toggle" data-target="s-21"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-22"><a href="#s-22" style="--qc:var(--c-4)"><span class="qp-idx">22</span>“How Is That Fair?”</a><span class="qp-toggle" data-target="s-22"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-23"><a href="#s-23" style="--qc:var(--c-5)"><span class="qp-idx">23</span>Guidance Is Grace; Misguidance Is Justice</a><span class="qp-toggle" data-target="s-23"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-24"><a href="#s-24" style="--qc:var(--c-6)"><span class="qp-idx">24</span>The Right Conclusion: Rely and Work</a><span class="qp-toggle" data-target="s-24"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+    <li data-target="s-25"><a href="#s-25" style="--qc:var(--c-1)"><span class="qp-idx">25</span>Q&amp;A: Should I Assume I’m Destined for the Fire?</a><span class="qp-toggle" data-target="s-25"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></li>
+  </ul>
+</div>
+
+<button id="quickFab" aria-label="Open quick navigation" aria-expanded="false">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+<script>
+  const heroHeader = document.querySelector('header.hero');
+  function syncHeaderHeight(){
+    const refBar = document.querySelector('.ref-bar');
+    document.documentElement.style.setProperty('--header-h', (heroHeader.offsetHeight + refBar.offsetHeight) + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+
+  const progress = document.getElementById('progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+    document.getElementById('toTop').classList.toggle('show', h.scrollTop > 700);
+  }
+  document.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  document.getElementById('toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  const tocToggle = document.getElementById('tocToggle');
+  const tocPanelOuter = document.getElementById('tocPanelOuter');
+  function closeToc(){
+    if(!tocPanelOuter) return;
+    tocPanelOuter.classList.remove('open');
+    if(tocToggle) tocToggle.setAttribute('aria-expanded', 'false');
+  }
+  if(tocToggle && tocPanelOuter){
+    tocToggle.addEventListener('click', () => {
+      const isOpen = tocPanelOuter.classList.toggle('open');
+      tocToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  const navLinks = document.querySelectorAll('nav.sidebar li a');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  document.querySelectorAll('main section.class-section').forEach(el => { if(el.id) sectionObserver.observe(el); });
+
+  const quickFab = document.getElementById('quickFab');
+  const quickPanel = document.getElementById('quickPanel');
+  function openQuickPanel(){ quickPanel.classList.add('open'); quickFab.classList.add('open'); quickFab.setAttribute('aria-expanded','true'); }
+  function closeQuickPanel(){ quickPanel.classList.remove('open'); quickFab.classList.remove('open'); quickFab.setAttribute('aria-expanded','false'); }
+  quickFab.addEventListener('click', () => { quickPanel.classList.contains('open') ? closeQuickPanel() : openQuickPanel(); });
+  document.addEventListener('click', (e) => {
+    if(quickPanel.classList.contains('open') && !quickPanel.contains(e.target) && !quickFab.contains(e.target)){ closeQuickPanel(); }
+  });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeQuickPanel(); });
+  quickPanel.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => closeQuickPanel()); });
+
+  const ALL_SECTION_IDS = ['s-01','s-02','s-03','s-04','s-05','s-06','s-07','s-08','s-09','s-10','s-11','s-12','s-13','s-14','s-15','s-16','s-17','s-18','s-19','s-20','s-21','s-22','s-23','s-24','s-25'];
+
+  function setCollapsed(id, collapsed){
+    const body = document.getElementById('body-' + id);
+    const btn = document.querySelector('.collapse-toggle[data-target="' + id + '"]');
+    const qpItem = document.querySelector('#qpList li[data-target="' + id + '"]');
+    if(body) body.classList.toggle('collapsed', collapsed);
+    if(btn) btn.setAttribute('aria-expanded', String(!collapsed));
+    if(qpItem) qpItem.classList.toggle('is-collapsed', collapsed);
+  }
+  function isCollapsed(id){
+    const body = document.getElementById('body-' + id);
+    return body ? body.classList.contains('collapsed') : false;
+  }
+  function toggleCollapsed(id){ setCollapsed(id, !isCollapsed(id)); }
+
+  document.querySelectorAll('.collapse-toggle').forEach(btn => {
+    btn.addEventListener('click', () => toggleCollapsed(btn.dataset.target));
+  });
+  document.querySelectorAll('#qpList li').forEach(item => {
+    const id = item.dataset.target;
+    item.querySelector('.qp-toggle').addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); toggleCollapsed(id); });
+  });
+
+  document.getElementById('expandAll').addEventListener('click', () => ALL_SECTION_IDS.forEach(id => setCollapsed(id, false)));
+  document.getElementById('collapseAll').addEventListener('click', () => ALL_SECTION_IDS.forEach(id => setCollapsed(id, true)));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href').slice(1);
+      if(!href) return;
+      const target = document.getElementById(href);
+      if(!target) return;
+      if(target.classList.contains('class-section')){ setCollapsed(href, false); }
+      if(a.closest('nav.sidebar')){ closeToc(); }
+    });
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    navLinks.forEach(a => {
+      const key = (a.dataset.key || a.textContent).toLowerCase();
+      const match = q === '' || key.includes(q);
+      a.dataset.hidden = match ? '0' : '1';
+      const section = document.querySelector(a.getAttribute('href'));
+      if(section){ section.style.display = match ? '' : 'none'; }
+    });
+  });
+
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
